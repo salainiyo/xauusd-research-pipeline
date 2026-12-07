@@ -139,7 +139,10 @@ class TestNormalisation:
 class TestWinnerEvaluation:
     def test_winner_cfg_loaded(self):
         """The frozen winner config from the test_final run is valid."""
-        with open("results/runs/20261205T034853Z_test_final/config.json") as f:
+        path = Path("results/runs/20261205T034853Z_test_final/config.json")
+        if not path.exists():
+            pytest.skip("private frozen run artifact is not shipped in the public mirror")
+        with open(path) as f:
             cfg = json.load(f)
         winner = cfg["winner"]
         assert winner["strategy"] == "strategy_gen_john_burford_tramline_trading_a_practica_fvg_0_7c060ee5"

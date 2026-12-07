@@ -15,6 +15,7 @@ archive/
 *.epub
 *.mp4
 *.txt
+!requirements.txt
 books_2/
 research/evidence/
 

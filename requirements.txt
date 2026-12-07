@@ -1,0 +1,17 @@
+# Pinned per AGENTS.md section 9. Installed and verified.
+numba==0.61.2
+numpy==2.2.6
+pandas==3.0.1
+pandas-ta==0.4.71b0
+pydantic==2.13.5
+PyYAML==6.0.1
+pytest==9.1.1
+
+# Knowledge layer (install when books/ is populated):
+#   pip install chromadb pymupdf mcp sentence-transformers
+# sentence-transformers pulls torch (~900MB download). bge-small-en-v1.5 model
+# itself is ~130MB, one-time, cached locally. chromadb ~150MB with deps.
+# chromadb
+# pymupdf
+# mcp
+# sentence-transformers
