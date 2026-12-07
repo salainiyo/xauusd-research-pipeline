@@ -1,5 +1,9 @@
 # XAUUSD Backtest Pipeline + Trading-Book RAG
 
+[![CI](https://github.com/salainiyo/xauusd-research-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/salainiyo/xauusd-research-pipeline/actions/workflows/ci.yml)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/)
+[![tests](https://img.shields.io/badge/tests-479%20passed-brightgreen.svg)](#tests)
+
 A no-lookahead research pipeline that evaluates causal gold strategies against
 three prop-firm rulebooks, plus a local vector database of trading books that
 the coding agent uses to design and validate new strategies.
