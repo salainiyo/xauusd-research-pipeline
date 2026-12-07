@@ -1,0 +1,80 @@
+{
+  "name": "Trading Price Action Trends Technical An fvg 0",
+  "title": "Trading Price Action Trends Technical Analysis of Price Char \u2014 fvg",
+  "archetype": "generated_dsl",
+  "premise": "Breakout aligned with an unmitigated fair-value gap / imbalance.",
+  "edge_hypothesis": "Passages on 'fvg' describe a repeatable behaviour; the rule template tests it on XAUUSD.",
+  "regime": "fvg",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_high",
+          "n": 25
+        }
+      },
+      {
+        "op": "fvg",
+        "dir": 1
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_low",
+          "n": 25
+        }
+      },
+      {
+        "op": "fvg",
+        "dir": -1
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.5,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 5.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Trading Price Action Trends Technical Analysis of Price Charts Bar <Trading_Price_Action_Trends_Technical_Analysis_of_Price_Charts_Bar.pdf> ch.? p.475",
+    "Trading Price Action Trends Technical Analysis of Price Charts Bar <Trading_Price_Action_Trends_Technical_Analysis_of_Price_Charts_Bar.pdf> ch.? p.217",
+    "Trading Price Action Trends Technical Analysis of Price Charts Bar <Trading_Price_Action_Trends_Technical_Analysis_of_Price_Charts_Bar.pdf> ch.? p.215"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0,
+      1,
+      2
+    ],
+    "entry_short": [
+      0,
+      1,
+      2
+    ]
+  },
+  "derived": true,
+  "source_book": "Trading_Price_Action_Trends_Technical_Analysis_of_Price_Charts_Bar.pdf",
+  "notes": "auto variant {'n_dc': 25, 'n_fast': 10, 'n_slow': 100, 'rsi_n': 2, 'lo': 10.0, 'hi': 90.0, 'vol_mult': 1.6, 'sl_value': 2.5, 'rr': 5.0}"
+}

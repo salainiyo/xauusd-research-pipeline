@@ -1,0 +1,106 @@
+{
+  "name": "pw_trend_day_pullback",
+  "title": "Trend-day shallow pullback continuation",
+  "archetype": "generated_dsl",
+  "premise": "On an expansion (trend) day, shallow with-trend pullbacks that turn continue to new extremes.",
+  "edge_hypothesis": "On an expansion (trend) day, shallow with-trend pullbacks that turn continue to new extremes.",
+  "regime": "trade what you see how to profit from pa",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "trend",
+        "dir": 1,
+        "n": 24
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "vol_ratio",
+          "n": 14
+        },
+        "b": {
+          "const": 1.3
+        }
+      },
+      {
+        "op": "or",
+        "args": [
+          {
+            "op": "candle",
+            "pattern": "pin",
+            "dir": 1
+          },
+          {
+            "op": "candle",
+            "pattern": "engulfing",
+            "dir": 1
+          }
+        ]
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "trend",
+        "dir": -1,
+        "n": 24
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "vol_ratio",
+          "n": 14
+        },
+        "b": {
+          "const": 1.3
+        }
+      },
+      {
+        "op": "or",
+        "args": [
+          {
+            "op": "candle",
+            "pattern": "pin",
+            "dir": -1
+          },
+          {
+            "op": "candle",
+            "pattern": "engulfing",
+            "dir": -1
+          }
+        ]
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.5,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Trend-day shallow pullback continuation <trade_what_you_see_how_to_profit_from_pattern_recognition_by_larry.txt> p.144-157"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "trade_what_you_see_how_to_profit_from_pattern_recognition_by_larry",
+  "notes": "Absolute ES-point pullback limit replaced by vol_ratio>1.3 expansion proxy."
+}

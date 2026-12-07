@@ -1,0 +1,68 @@
+{
+  "name": "fit_gold_ma20_reversal",
+  "title": "Gold 20-day MA reversal (always-in)",
+  "archetype": "generated_dsl",
+  "premise": "A 20-period MA reversal on gold: long when the average turns up, short when it turns down (always in the market).",
+  "edge_hypothesis": "A 20-period MA reversal on gold: long when the average turns up, short when it turns down (always in the market).",
+  "regime": "building reliable trading systems tradab",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "cross_above",
+    "a": {
+      "op": "ind",
+      "name": "sma",
+      "n": 20
+    },
+    "b": {
+      "op": "lag",
+      "n": 1,
+      "a": {
+        "op": "ind",
+        "name": "sma",
+        "n": 20
+      }
+    }
+  },
+  "entry_short": {
+    "op": "cross_below",
+    "a": {
+      "op": "ind",
+      "name": "sma",
+      "n": 20
+    },
+    "b": {
+      "op": "lag",
+      "n": 1,
+      "a": {
+        "op": "ind",
+        "name": "sma",
+        "n": 20
+      }
+    }
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Gold 20-day MA reversal (always-in) <building_reliable_trading_systems_tradable_strategies_that_perform.txt> p.24-25"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "building_reliable_trading_systems_tradable_strategies_that_perform",
+  "notes": "Book tested daily gold 1975-2011; reversal exits are the opposite signal. Applied on the trading timeframe."
+}

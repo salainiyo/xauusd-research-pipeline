@@ -1,0 +1,112 @@
+{
+  "name": "Al Brooks - Trading Price Action Reversa trend_pullback 0",
+  "title": "Al Brooks - Trading Price Action Reversals \u2014 trend_pullback",
+  "archetype": "generated_dsl",
+  "premise": "Buy pullbacks to a fast average inside a larger uptrend.",
+  "edge_hypothesis": "Passages on 'trend_pullback' describe a repeatable behaviour; the rule template tests it on XAUUSD.",
+  "regime": "trend_pullback",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 200
+        }
+      },
+      {
+        "op": "lte",
+        "a": {
+          "src": "low"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 50
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "src": "open"
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 200
+        }
+      },
+      {
+        "op": "gte",
+        "a": {
+          "src": "high"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 50
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "src": "open"
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Al Brooks - Trading Price Action Reversals <Al Brooks - Trading Price Action Reversals.pdf> ch.? p.140",
+    "Al Brooks - Trading Price Action Reversals <Al Brooks - Trading Price Action Reversals.pdf> ch.? p.176",
+    "Al Brooks - Trading Price Action Reversals <Al Brooks - Trading Price Action Reversals.pdf> ch.? p.213"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0,
+      1,
+      2
+    ],
+    "entry_short": [
+      0,
+      1,
+      2
+    ]
+  },
+  "derived": true,
+  "source_book": "Al Brooks - Trading Price Action Reversals.pdf",
+  "notes": "auto variant {'n_dc': 20, 'n_fast': 50, 'n_slow': 200, 'rsi_n': 2, 'lo': 10.0, 'hi': 90.0, 'vol_mult': 1.5, 'sl_value': 2.0, 'rr': 2.0}"
+}

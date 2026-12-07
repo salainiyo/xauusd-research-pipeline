@@ -1,0 +1,86 @@
+{
+  "name": "mmea_50pct_first_test_long",
+  "title": "Measured-move 50% first-test",
+  "archetype": "generated_dsl",
+  "premise": "Programs rest at the 50% retracement of the last rally; the first test of the 50% level in an uptrend is bought.",
+  "edge_hypothesis": "Programs rest at the 50% retracement of the last rally; the first test of the 50% level in an uptrend is bought.",
+  "regime": "trading the measured move a path to trad",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "long",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 50
+        }
+      },
+      {
+        "op": "lte",
+        "a": {
+          "src": "low"
+        },
+        "b": {
+          "op": "add",
+          "a": {
+            "op": "ind",
+            "name": "donchian_low",
+            "n": 40
+          },
+          "b": {
+            "op": "mul",
+            "a": {
+              "op": "sub",
+              "a": {
+                "op": "ind",
+                "name": "donchian_high",
+                "n": 40
+              },
+              "b": {
+                "op": "ind",
+                "name": "donchian_low",
+                "n": 40
+              }
+            },
+            "b": {
+              "const": 0.5
+            }
+          }
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "const": 0
+  },
+  "filters": null,
+  "sl_mode": "fixed",
+  "sl_value": 1.2,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Measured-move 50% first-test <trading_the_measured_move_a_path_to_trading_success_in_a_world_of.txt> p.34-115"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "trading_the_measured_move_a_path_to_trading_success_in_a_world_of",
+  "notes": "Fib anchor tracing not expressible; trailing-range 50% proxy; stop -12 ticks (~$1.20/oz, book /GC)."
+}

@@ -1,0 +1,118 @@
+{
+  "name": "zl_willr_sma14_pullback",
+  "title": "Williams %R 14 pullback to -50 with SMA14",
+  "archetype": "generated_dsl",
+  "premise": "In a trend, after Williams %R reached its extreme, a -50 midline recross resumes the trend with a minimal stop.",
+  "edge_hypothesis": "In a trend, after Williams %R reached its extreme, a -50 midline recross resumes the trend with a minimal stop.",
+  "regime": "51 trading strategies by zebra learn",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "sma",
+          "n": 14
+        }
+      },
+      {
+        "op": "cross_above",
+        "a": {
+          "op": "ind",
+          "name": "willr",
+          "n": 14
+        },
+        "b": {
+          "const": -50.0
+        }
+      },
+      {
+        "op": "gte",
+        "a": {
+          "op": "lag",
+          "n": 3,
+          "a": {
+            "op": "ind",
+            "name": "willr",
+            "n": 14
+          }
+        },
+        "b": {
+          "const": -20.0
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "sma",
+          "n": 14
+        }
+      },
+      {
+        "op": "cross_above",
+        "a": {
+          "op": "ind",
+          "name": "willr",
+          "n": 14
+        },
+        "b": {
+          "const": -50.0
+        }
+      },
+      {
+        "op": "lte",
+        "a": {
+          "op": "lag",
+          "n": 3,
+          "a": {
+            "op": "ind",
+            "name": "willr",
+            "n": 14
+          }
+        },
+        "b": {
+          "const": -80.0
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.5,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Williams %R 14 pullback to -50 with SMA14 <51_trading_strategies_by_zebra_learn.txt> p.30-34"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "51_trading_strategies_by_zebra_learn",
+  "notes": "Recent-extreme condition approximated with lag(3)."
+}

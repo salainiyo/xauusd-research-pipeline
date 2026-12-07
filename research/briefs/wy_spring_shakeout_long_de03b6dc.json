@@ -1,0 +1,73 @@
+{
+  "name": "wy_spring_shakeout_long",
+  "title": "Wyckoff spring / terminal shakeout",
+  "archetype": "generated_dsl",
+  "premise": "A false breakdown below a developed range low that closes back inside transfers stock to strong hands and precedes markup.",
+  "edge_hypothesis": "A false breakdown below a developed range low that closes back inside transfers stock to strong hands and precedes markup.",
+  "regime": "the wyckoff methodology in depth how to ",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "long",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "src": "low"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_low",
+          "n": 20
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_low",
+          "n": 20
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "src": "open"
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "const": 0
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Wyckoff spring / terminal shakeout <the_wyckoff_methodology_in_depth_how_to_trade_financial_markets.txt> p.137-147"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "the_wyckoff_methodology_in_depth_how_to_trade_financial_markets",
+  "notes": "Range definition judgmental; donchian(20) proxy. Low-volume spring directly tradable; high-volume waits for the test."
+}

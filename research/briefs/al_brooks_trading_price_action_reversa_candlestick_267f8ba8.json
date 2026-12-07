@@ -1,0 +1,70 @@
+{
+  "name": "Al Brooks - Trading Price Action Reversa candlestick 0",
+  "title": "Al Brooks - Trading Price Action Reversals \u2014 candlestick",
+  "archetype": "generated_dsl",
+  "premise": "Candlestick reversal/continuation signal filtered by trend.",
+  "edge_hypothesis": "Passages on 'candlestick' describe a repeatable behaviour; the rule template tests it on XAUUSD.",
+  "regime": "candlestick",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "candle",
+        "pattern": "engulfing",
+        "dir": 1
+      },
+      {
+        "op": "trend",
+        "dir": 1,
+        "n": 200
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "candle",
+        "pattern": "engulfing",
+        "dir": -1
+      },
+      {
+        "op": "trend",
+        "dir": -1,
+        "n": 200
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Al Brooks - Trading Price Action Reversals <Al Brooks - Trading Price Action Reversals.pdf> ch.? p.193",
+    "Al Brooks - Trading Price Action Reversals <Al Brooks - Trading Price Action Reversals.pdf> ch.? p.219",
+    "Al Brooks - Trading Price Action Reversals <Al Brooks - Trading Price Action Reversals.pdf> ch.? p.82"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0,
+      1,
+      2
+    ],
+    "entry_short": [
+      0,
+      1,
+      2
+    ]
+  },
+  "derived": true,
+  "source_book": "Al Brooks - Trading Price Action Reversals.pdf",
+  "notes": "auto variant {'n_dc': 20, 'n_fast': 50, 'n_slow': 200, 'rsi_n': 2, 'lo': 10.0, 'hi': 90.0, 'vol_mult': 1.5, 'sl_value': 2.0, 'rr': 2.0}"
+}

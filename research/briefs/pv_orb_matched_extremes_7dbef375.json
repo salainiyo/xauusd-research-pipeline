@@ -1,0 +1,164 @@
+{
+  "name": "pv_orb_matched_extremes",
+  "title": "Matched-extreme opening-range reversal",
+  "archetype": "generated_dsl",
+  "premise": "Two bars printing matching extremes at the opening range signal a failed breakout; enter the opposite end.",
+  "edge_hypothesis": "Two bars printing matching extremes at the opening range signal a failed breakout; enter the opposite end.",
+  "regime": "pivots patterns and intraday swing trade",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "session",
+        "start": 13,
+        "end": 14
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "sub",
+          "a": {
+            "src": "low"
+          },
+          "b": {
+            "op": "lag",
+            "n": 1,
+            "a": {
+              "src": "low"
+            }
+          }
+        },
+        "b": {
+          "const": 0.1
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "sub",
+          "a": {
+            "op": "lag",
+            "n": 1,
+            "a": {
+              "src": "low"
+            }
+          },
+          "b": {
+            "op": "lag",
+            "n": 2,
+            "a": {
+              "src": "low"
+            }
+          }
+        },
+        "b": {
+          "const": 0.1
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "high"
+          }
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "session",
+        "start": 13,
+        "end": 14
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "sub",
+          "a": {
+            "src": "high"
+          },
+          "b": {
+            "op": "lag",
+            "n": 1,
+            "a": {
+              "src": "high"
+            }
+          }
+        },
+        "b": {
+          "const": 0.1
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "sub",
+          "a": {
+            "op": "lag",
+            "n": 1,
+            "a": {
+              "src": "high"
+            }
+          },
+          "b": {
+            "op": "lag",
+            "n": 2,
+            "a": {
+              "src": "high"
+            }
+          }
+        },
+        "b": {
+          "const": 0.1
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "low"
+          }
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Matched-extreme opening-range reversal <pivots_patterns_and_intraday_swing_trades_derivatives_analysis.txt> p.38-39"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "pivots_patterns_and_intraday_swing_trades_derivatives_analysis",
+  "notes": "Exact-price equality approximated by a $0.10 tolerance."
+}

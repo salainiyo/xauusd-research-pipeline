@@ -1,0 +1,100 @@
+{
+  "name": "scal_bb_fade_retrace",
+  "title": "Bollinger band touch retrace (range)",
+  "archetype": "generated_dsl",
+  "premise": "In a range, a bar touching a Bollinger extreme that closes back inside fades toward the mean.",
+  "edge_hypothesis": "In a range, a bar touching a Bollinger extreme that closes back inside fades toward the mean.",
+  "regime": "scalping trading top 5 strategies making",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lte",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "low"
+          }
+        },
+        "b": {
+          "op": "ind",
+          "name": "bb_lower",
+          "n": 20,
+          "k": 2.0
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "bb_lower",
+          "n": 20,
+          "k": 2.0
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gte",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "high"
+          }
+        },
+        "b": {
+          "op": "ind",
+          "name": "bb_upper",
+          "n": 20,
+          "k": 2.0
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "bb_upper",
+          "n": 20,
+          "k": 2.0
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 0.5,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 1.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Bollinger band touch retrace (range) <scalping_trading_top_5_strategies_making_money_with_the_ultimate.txt> p.17-22"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "scalping_trading_top_5_strategies_making_money_with_the_ultimate",
+  "notes": "Range-bound precondition not parameterised; 20/2 assumed; half-bandwidth stop."
+}

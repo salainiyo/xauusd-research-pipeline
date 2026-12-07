@@ -1,0 +1,140 @@
+{
+  "name": "sd_ending_gap_reversal",
+  "title": "Ending gap into opposing zone",
+  "archetype": "generated_dsl",
+  "premise": "A gap with the trend that runs into an opposing zone exhausts the move; the rejection at the zone reverses.",
+  "edge_hypothesis": "A gap with the trend that runs into an opposing zone exhausts the move; the rejection at the zone reverses.",
+  "regime": "supply and demand trading how to master ",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "open"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "close"
+          }
+        }
+      },
+      {
+        "op": "trend",
+        "dir": 1,
+        "n": 50
+      },
+      {
+        "op": "lte",
+        "a": {
+          "src": "low"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_low",
+          "n": 20
+        }
+      },
+      {
+        "op": "or",
+        "args": [
+          {
+            "op": "candle",
+            "pattern": "pin",
+            "dir": 1
+          },
+          {
+            "op": "candle",
+            "pattern": "engulfing",
+            "dir": 1
+          }
+        ]
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "open"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "close"
+          }
+        }
+      },
+      {
+        "op": "trend",
+        "dir": -1,
+        "n": 50
+      },
+      {
+        "op": "gte",
+        "a": {
+          "src": "high"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_high",
+          "n": 20
+        }
+      },
+      {
+        "op": "or",
+        "args": [
+          {
+            "op": "candle",
+            "pattern": "pin",
+            "dir": -1
+          },
+          {
+            "op": "candle",
+            "pattern": "engulfing",
+            "dir": -1
+          }
+        ]
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.5,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 3.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Ending gap into opposing zone <supply_and_demand_trading_how_to_master_the_trading_zones_by_frank.txt> p.109-112"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "supply_and_demand_trading_how_to_master_the_trading_zones_by_frank",
+  "notes": "Opposing-zone location proxied by donchian extremes."
+}

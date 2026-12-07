@@ -1,0 +1,228 @@
+{
+  "name": "zl_bb_squeeze_breakout",
+  "title": "Bollinger squeeze then band breakout",
+  "archetype": "generated_dsl",
+  "premise": "A flat Bollinger-band squeeze precedes a volatility expansion: break of the band with rising band width starts the move.",
+  "edge_hypothesis": "A flat Bollinger-band squeeze precedes a volatility expansion: break of the band with rising band width starts the move.",
+  "regime": "51 trading strategies by zebra learn",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "bb_upper",
+          "n": 20,
+          "k": 2.0
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "div",
+          "a": {
+            "op": "sub",
+            "a": {
+              "op": "ind",
+              "name": "bb_upper",
+              "n": 20,
+              "k": 2.0
+            },
+            "b": {
+              "op": "ind",
+              "name": "bb_lower",
+              "n": 20,
+              "k": 2.0
+            }
+          },
+          "b": {
+            "src": "close"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "div",
+            "a": {
+              "op": "sub",
+              "a": {
+                "op": "ind",
+                "name": "bb_upper",
+                "n": 20,
+                "k": 2.0
+              },
+              "b": {
+                "op": "ind",
+                "name": "bb_lower",
+                "n": 20,
+                "k": 2.0
+              }
+            },
+            "b": {
+              "src": "close"
+            }
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 3,
+          "a": {
+            "op": "div",
+            "a": {
+              "op": "sub",
+              "a": {
+                "op": "ind",
+                "name": "bb_upper",
+                "n": 20,
+                "k": 2.0
+              },
+              "b": {
+                "op": "ind",
+                "name": "bb_lower",
+                "n": 20,
+                "k": 2.0
+              }
+            },
+            "b": {
+              "src": "close"
+            }
+          }
+        },
+        "b": {
+          "const": 0.04
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "bb_lower",
+          "n": 20,
+          "k": 2.0
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "div",
+          "a": {
+            "op": "sub",
+            "a": {
+              "op": "ind",
+              "name": "bb_upper",
+              "n": 20,
+              "k": 2.0
+            },
+            "b": {
+              "op": "ind",
+              "name": "bb_lower",
+              "n": 20,
+              "k": 2.0
+            }
+          },
+          "b": {
+            "src": "close"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "div",
+            "a": {
+              "op": "sub",
+              "a": {
+                "op": "ind",
+                "name": "bb_upper",
+                "n": 20,
+                "k": 2.0
+              },
+              "b": {
+                "op": "ind",
+                "name": "bb_lower",
+                "n": 20,
+                "k": 2.0
+              }
+            },
+            "b": {
+              "src": "close"
+            }
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 3,
+          "a": {
+            "op": "div",
+            "a": {
+              "op": "sub",
+              "a": {
+                "op": "ind",
+                "name": "bb_upper",
+                "n": 20,
+                "k": 2.0
+              },
+              "b": {
+                "op": "ind",
+                "name": "bb_lower",
+                "n": 20,
+                "k": 2.0
+              }
+            },
+            "b": {
+              "src": "close"
+            }
+          }
+        },
+        "b": {
+          "const": 0.04
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 3.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Bollinger squeeze then band breakout <51_trading_strategies_by_zebra_learn.txt> p.64-71"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "51_trading_strategies_by_zebra_learn",
+  "notes": "BB Width not a primitive; (upper-lower)/mid rising vs prior bar. Squeeze threshold 4% is a declared constant."
+}

@@ -1,0 +1,96 @@
+{
+  "name": "Tools and tactics for Daytrading range_fade 0",
+  "title": "Tools and tactics for Daytrading \u2014 range_fade",
+  "archetype": "generated_dsl",
+  "premise": "Fade band extremes when short-term RSI is stretched.",
+  "edge_hypothesis": "Passages on 'range_fade' describe a repeatable behaviour; the rule template tests it on XAUUSD.",
+  "regime": "range_fade",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "bb_lower",
+          "n": 20,
+          "k": 2.0
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "ind",
+          "name": "rsi",
+          "n": 3
+        },
+        "b": {
+          "const": 10.0
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "bb_upper",
+          "n": 20,
+          "k": 2.0
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "rsi",
+          "n": 3
+        },
+        "b": {
+          "const": 90.0
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 6.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Tools and tactics for Daytrading <Tools_and_tactics_for_Daytrading.pdf> ch.Chapter 19 Conclusion 355 p.159",
+    "Tools and tactics for Daytrading <Tools_and_tactics_for_Daytrading.pdf> ch.Chapter 19 Conclusion 355 p.139",
+    "Tools and tactics for Daytrading <Tools_and_tactics_for_Daytrading.pdf> ch.Chapter 19 Conclusion 355 p.100"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0,
+      1,
+      2
+    ],
+    "entry_short": [
+      0,
+      1,
+      2
+    ]
+  },
+  "derived": true,
+  "source_book": "Tools_and_tactics_for_Daytrading.pdf",
+  "notes": "auto variant {'n_dc': 12, 'n_fast': 40, 'n_slow': 200, 'rsi_n': 3, 'lo': 10.0, 'hi': 90.0, 'vol_mult': 1.25, 'sl_value': 2.0, 'rr': 6.0}"
+}

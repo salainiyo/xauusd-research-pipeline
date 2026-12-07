@@ -1,0 +1,150 @@
+{
+  "name": "zlm_dark_cloud_piercing",
+  "title": "Dark-cloud / piercing reversal",
+  "archetype": "generated_dsl",
+  "premise": "A candle opening beyond the prior body but closing back inside it reverses the trend (dark cloud / piercing).",
+  "edge_hypothesis": "A candle opening beyond the prior body but closing back inside it reverses the trend (dark cloud / piercing).",
+  "regime": "trading mastermind become a trading expe",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "src": "open"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "close"
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "open"
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "close"
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "src": "open"
+        }
+      },
+      {
+        "op": "trend",
+        "dir": -1,
+        "n": 10
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "open"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "close"
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "close"
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "open"
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "src": "open"
+        }
+      },
+      {
+        "op": "trend",
+        "dir": 1,
+        "n": 10
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Dark-cloud / piercing reversal <trading_mastermind_become_a_trading_expert_from_scratch_by_zebralearn.txt> p.84-85"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "trading_mastermind_become_a_trading_expert_from_scratch_by_zebralearn",
+  "notes": "Prior-body containment rebuilt from open/close arithmetic."
+}

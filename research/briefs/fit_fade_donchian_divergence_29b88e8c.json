@@ -1,0 +1,108 @@
+{
+  "name": "fit_fade_donchian_divergence",
+  "title": "Fade the 14-day breakout divergence",
+  "archetype": "generated_dsl",
+  "premise": "A new 14-day extreme that closes back against it had negative momentum follow-through on commodities; fade it.",
+  "edge_hypothesis": "A new 14-day extreme that closes back against it had negative momentum follow-through on commodities; fade it.",
+  "regime": "building reliable trading systems tradab",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "close"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "donchian_high",
+            "n": 14
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "close"
+          }
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "close"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "donchian_low",
+            "n": 14
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "close"
+          }
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Fade the 14-day breakout divergence <building_reliable_trading_systems_tradable_strategies_that_perform.txt> p.139-141"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "building_reliable_trading_systems_tradable_strategies_that_perform",
+  "notes": "Momentum leg (14-bar ROC divergence) dropped; price setup only."
+}

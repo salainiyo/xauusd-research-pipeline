@@ -1,0 +1,282 @@
+{
+  "name": "zl_ichimoku_cloud",
+  "title": "Ichimoku tenkan/kijun + cloud breakout",
+  "archetype": "generated_dsl",
+  "premise": "Conversion above Base and price above the cloud is a bullish regime; enter the cloud breakout, stop at the cloud.",
+  "edge_hypothesis": "Conversion above Base and price above the cloud is a bullish regime; enter the cloud breakout, stop at the cloud.",
+  "regime": "51 trading strategies by zebra learn",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "op": "div",
+          "a": {
+            "op": "add",
+            "a": {
+              "op": "ind",
+              "name": "donchian_high",
+              "n": 9
+            },
+            "b": {
+              "op": "ind",
+              "name": "donchian_low",
+              "n": 9
+            }
+          },
+          "b": {
+            "const": 2.0
+          }
+        },
+        "b": {
+          "op": "div",
+          "a": {
+            "op": "add",
+            "a": {
+              "op": "ind",
+              "name": "donchian_high",
+              "n": 26
+            },
+            "b": {
+              "op": "ind",
+              "name": "donchian_low",
+              "n": 26
+            }
+          },
+          "b": {
+            "const": 2.0
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "div",
+          "a": {
+            "op": "add",
+            "a": {
+              "op": "div",
+              "a": {
+                "op": "add",
+                "a": {
+                  "op": "ind",
+                  "name": "donchian_high",
+                  "n": 9
+                },
+                "b": {
+                  "op": "ind",
+                  "name": "donchian_low",
+                  "n": 9
+                }
+              },
+              "b": {
+                "const": 2.0
+              }
+            },
+            "b": {
+              "op": "div",
+              "a": {
+                "op": "add",
+                "a": {
+                  "op": "ind",
+                  "name": "donchian_high",
+                  "n": 26
+                },
+                "b": {
+                  "op": "ind",
+                  "name": "donchian_low",
+                  "n": 26
+                }
+              },
+              "b": {
+                "const": 2.0
+              }
+            }
+          },
+          "b": {
+            "const": 2.0
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "div",
+          "a": {
+            "op": "add",
+            "a": {
+              "op": "ind",
+              "name": "donchian_high",
+              "n": 52
+            },
+            "b": {
+              "op": "ind",
+              "name": "donchian_low",
+              "n": 52
+            }
+          },
+          "b": {
+            "const": 2.0
+          }
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "op": "div",
+          "a": {
+            "op": "add",
+            "a": {
+              "op": "ind",
+              "name": "donchian_high",
+              "n": 9
+            },
+            "b": {
+              "op": "ind",
+              "name": "donchian_low",
+              "n": 9
+            }
+          },
+          "b": {
+            "const": 2.0
+          }
+        },
+        "b": {
+          "op": "div",
+          "a": {
+            "op": "add",
+            "a": {
+              "op": "ind",
+              "name": "donchian_high",
+              "n": 26
+            },
+            "b": {
+              "op": "ind",
+              "name": "donchian_low",
+              "n": 26
+            }
+          },
+          "b": {
+            "const": 2.0
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "div",
+          "a": {
+            "op": "add",
+            "a": {
+              "op": "div",
+              "a": {
+                "op": "add",
+                "a": {
+                  "op": "ind",
+                  "name": "donchian_high",
+                  "n": 9
+                },
+                "b": {
+                  "op": "ind",
+                  "name": "donchian_low",
+                  "n": 9
+                }
+              },
+              "b": {
+                "const": 2.0
+              }
+            },
+            "b": {
+              "op": "div",
+              "a": {
+                "op": "add",
+                "a": {
+                  "op": "ind",
+                  "name": "donchian_high",
+                  "n": 26
+                },
+                "b": {
+                  "op": "ind",
+                  "name": "donchian_low",
+                  "n": 26
+                }
+              },
+              "b": {
+                "const": 2.0
+              }
+            }
+          },
+          "b": {
+            "const": 2.0
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "div",
+          "a": {
+            "op": "add",
+            "a": {
+              "op": "ind",
+              "name": "donchian_high",
+              "n": 52
+            },
+            "b": {
+              "op": "ind",
+              "name": "donchian_low",
+              "n": 52
+            }
+          },
+          "b": {
+            "const": 2.0
+          }
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 3.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Ichimoku tenkan/kijun + cloud breakout <51_trading_strategies_by_zebra_learn.txt> p.73-78"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "51_trading_strategies_by_zebra_learn",
+  "notes": "Ichimoku rebuilt from midpoints via donchian; spans evaluated undisplaced (approximation). Chikou unused."
+}

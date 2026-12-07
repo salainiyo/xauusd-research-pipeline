@@ -1,0 +1,94 @@
+{
+  "name": "5_6172245617876665752 trend 0",
+  "title": "5_6172245617876665752 \u2014 trend",
+  "archetype": "generated_dsl",
+  "premise": "Trade with the dominant trend using moving-average structure.",
+  "edge_hypothesis": "Passages on 'trend' describe a repeatable behaviour; the rule template tests it on XAUUSD.",
+  "regime": "trend",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 15
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 150
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 15
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 150
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 3.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 4.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "5_6172245617876665752 <5_6172245617876665752.pdf> ch.? p.214",
+    "5_6172245617876665752 <5_6172245617876665752.pdf> ch.? p.73",
+    "5_6172245617876665752 <5_6172245617876665752.pdf> ch.? p.81"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0,
+      1,
+      2
+    ],
+    "entry_short": [
+      0,
+      1,
+      2
+    ]
+  },
+  "derived": true,
+  "source_book": "5_6172245617876665752.pdf",
+  "notes": "auto variant {'n_dc': 40, 'n_fast': 15, 'n_slow': 150, 'rsi_n': 2, 'lo': 12.0, 'hi': 88.0, 'vol_mult': 1.4, 'sl_value': 3.0, 'rr': 4.0}"
+}

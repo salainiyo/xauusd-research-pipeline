@@ -1,0 +1,104 @@
+{
+  "name": "carter_three_closes",
+  "title": "Three consecutive closes momentum",
+  "archetype": "generated_dsl",
+  "premise": "Three consecutive higher closes flip long; three lower closes flip short (fully mechanical, any timeframe).",
+  "edge_hypothesis": "Three consecutive higher closes flip long; three lower closes flip short (fully mechanical, any timeframe).",
+  "regime": "mastering the trade proven techniques fo",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "close"
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "close"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "close"
+          }
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "close"
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "close"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "close"
+          }
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Three consecutive closes momentum <mastering_the_trade_proven_techniques_for_profiting_from_intraday.txt> p.302-305"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "mastering_the_trade_proven_techniques_for_profiting_from_intraday",
+  "notes": "Exit is the opposite three-close signal; no stop in the book."
+}

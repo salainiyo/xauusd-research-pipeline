@@ -1,0 +1,58 @@
+{
+  "name": "fit_hourly_1sd_momentum",
+  "title": "Hourly 1-SD momentum (10-bar)",
+  "archetype": "generated_dsl",
+  "premise": "On hourly bars commodities trend: buy closes >=1 SD above the 10-bar average, sell closes <=1 SD below.",
+  "edge_hypothesis": "On hourly bars commodities trend: buy closes >=1 SD above the 10-bar average, sell closes <=1 SD below.",
+  "regime": "building reliable trading systems tradab",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "gte",
+    "a": {
+      "src": "close"
+    },
+    "b": {
+      "op": "ind",
+      "name": "bb_upper",
+      "n": 10,
+      "k": 1.0
+    }
+  },
+  "entry_short": {
+    "op": "lte",
+    "a": {
+      "src": "close"
+    },
+    "b": {
+      "op": "ind",
+      "name": "bb_lower",
+      "n": 10,
+      "k": 1.0
+    }
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Hourly 1-SD momentum (10-bar) <building_reliable_trading_systems_tradable_strategies_that_perform.txt> p.47-48"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "building_reliable_trading_systems_tradable_strategies_that_perform",
+  "notes": "BB k=1.0 encodes mean+/-1SD; book exits at next day's close (time exit not expressible in the rule tree)."
+}

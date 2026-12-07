@@ -1,0 +1,72 @@
+{
+  "name": "5_6172245617876665752 breakout 0",
+  "title": "5_6172245617876665752 \u2014 breakout",
+  "archetype": "generated_dsl",
+  "premise": "Range/level breakout with volume expansion and failed-breakout avoidance.",
+  "edge_hypothesis": "Passages on 'breakout' describe a repeatable behaviour; the rule template tests it on XAUUSD.",
+  "regime": "breakout",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_high",
+          "n": 40
+        }
+      },
+      {
+        "op": "volume_confirm",
+        "n": 20,
+        "mult": 1.4
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "lt",
+    "a": {
+      "src": "close"
+    },
+    "b": {
+      "op": "ind",
+      "name": "donchian_low",
+      "n": 40
+    }
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 3.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 4.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "5_6172245617876665752 <5_6172245617876665752.pdf> ch.? p.300",
+    "5_6172245617876665752 <5_6172245617876665752.pdf> ch.? p.201",
+    "5_6172245617876665752 <5_6172245617876665752.pdf> ch.? p.292"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0,
+      1,
+      2
+    ],
+    "entry_short": [
+      0,
+      1,
+      2
+    ]
+  },
+  "derived": true,
+  "source_book": "5_6172245617876665752.pdf",
+  "notes": "auto variant {'n_dc': 40, 'n_fast': 15, 'n_slow': 150, 'rsi_n': 2, 'lo': 12.0, 'hi': 88.0, 'vol_mult': 1.4, 'sl_value': 3.0, 'rr': 4.0}"
+}

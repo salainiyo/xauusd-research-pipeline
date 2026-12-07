@@ -1,0 +1,73 @@
+{
+  "name": "wy_utad_short",
+  "title": "Wyckoff UTAD (upthrust after distribution)",
+  "archetype": "generated_dsl",
+  "premise": "A false breakout above a developed range high that closes back inside traps breakout buyers and precedes markdown.",
+  "edge_hypothesis": "A false breakout above a developed range high that closes back inside traps breakout buyers and precedes markdown.",
+  "regime": "the wyckoff methodology in depth how to ",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "short",
+  "entry_long": {
+    "const": 0
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "high"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_high",
+          "n": 20
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_high",
+          "n": 20
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "src": "open"
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Wyckoff UTAD (upthrust after distribution) <the_wyckoff_methodology_in_depth_how_to_trade_financial_markets.txt> p.150-153"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "the_wyckoff_methodology_in_depth_how_to_trade_financial_markets",
+  "notes": "Mirror of the spring; range/donchian(20) proxy."
+}

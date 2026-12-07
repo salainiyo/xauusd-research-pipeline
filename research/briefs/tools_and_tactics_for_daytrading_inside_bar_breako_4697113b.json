@@ -1,0 +1,92 @@
+{
+  "name": "Tools and tactics for Daytrading inside_bar_breakout 0",
+  "title": "Tools and tactics for Daytrading \u2014 inside_bar_breakout",
+  "archetype": "generated_dsl",
+  "premise": "Enter when a prior inside bar breaks (compression -> expansion).",
+  "edge_hypothesis": "Passages on 'inside_bar_breakout' describe a repeatable behaviour; the rule template tests it on XAUUSD.",
+  "regime": "inside_bar_breakout",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lag",
+        "n": 1,
+        "a": {
+          "op": "candle",
+          "pattern": "inside"
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "high"
+          }
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lag",
+        "n": 1,
+        "a": {
+          "op": "candle",
+          "pattern": "inside"
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "low"
+          }
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 6.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Tools and tactics for Daytrading <Tools_and_tactics_for_Daytrading.pdf> ch.Chapter 19 Conclusion 355 p.159",
+    "Tools and tactics for Daytrading <Tools_and_tactics_for_Daytrading.pdf> ch.Chapter 19 Conclusion 355 p.139",
+    "Tools and tactics for Daytrading <Tools_and_tactics_for_Daytrading.pdf> ch.Chapter 19 Conclusion 355 p.100"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0,
+      1,
+      2
+    ],
+    "entry_short": [
+      0,
+      1,
+      2
+    ]
+  },
+  "derived": true,
+  "source_book": "Tools_and_tactics_for_Daytrading.pdf",
+  "notes": "auto variant {'n_dc': 12, 'n_fast': 40, 'n_slow': 200, 'rsi_n': 3, 'lo': 10.0, 'hi': 90.0, 'vol_mult': 1.25, 'sl_value': 2.0, 'rr': 6.0}"
+}

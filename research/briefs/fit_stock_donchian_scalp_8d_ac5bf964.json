@@ -1,0 +1,48 @@
+{
+  "name": "fit_stock_donchian_scalp_8d",
+  "title": "Stock 8-day Donchian low-break scalp",
+  "archetype": "generated_dsl",
+  "premise": "Stocks mean-revert: buy weakness at an 8-day low, long-only.",
+  "edge_hypothesis": "Stocks mean-revert: buy weakness at an 8-day low, long-only.",
+  "regime": "building reliable trading systems tradab",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "long",
+  "entry_long": {
+    "op": "lt",
+    "a": {
+      "src": "close"
+    },
+    "b": {
+      "op": "ind",
+      "name": "donchian_low",
+      "n": 8
+    }
+  },
+  "entry_short": {
+    "const": 0
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Stock 8-day Donchian low-break scalp <building_reliable_trading_systems_tradable_strategies_that_perform.txt> p.73-80"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "building_reliable_trading_systems_tradable_strategies_that_perform",
+  "notes": "Stock-specific mean-reversion (one-sided, excluded by the direction gate); time/profit exits not expressible."
+}

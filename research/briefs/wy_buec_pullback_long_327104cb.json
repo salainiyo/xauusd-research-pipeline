@@ -1,0 +1,111 @@
+{
+  "name": "wy_buec_pullback_long",
+  "title": "Wyckoff BUEC (back-up to edge of creek)",
+  "archetype": "generated_dsl",
+  "premise": "After a decisive break of the range high, a narrow, low-volume pullback that holds above the range is the favourite low-risk entry.",
+  "edge_hypothesis": "After a decisive break of the range high, a narrow, low-volume pullback that holds above the range is the favourite low-risk entry.",
+  "regime": "the wyckoff methodology in depth how to ",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "long",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "close"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "donchian_high",
+            "n": 20
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "low"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "close"
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "low"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_low",
+          "n": 20
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "volume"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "volume"
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "volume"
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "volume"
+          }
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "const": 0
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Wyckoff BUEC (back-up to edge of creek) <the_wyckoff_methodology_in_depth_how_to_trade_financial_markets.txt> p.167-220"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "the_wyckoff_methodology_in_depth_how_to_trade_financial_markets",
+  "notes": "Breakout-state memory approximated by 'yesterday closed above the prior range high'."
+}

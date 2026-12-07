@@ -1,0 +1,104 @@
+{
+  "name": "mm_vwap_pullback",
+  "title": "VWAP pullback with reversal candle",
+  "archetype": "generated_dsl",
+  "premise": "VWAP is the day's point of control; a reversal candle at VWAP resumes the day's direction.",
+  "edge_hypothesis": "VWAP is the day's point of control; a reversal candle at VWAP resumes the day's direction.",
+  "regime": "master mind of day trading how to make m",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "session",
+        "start": 1,
+        "end": 23
+      },
+      {
+        "op": "candle",
+        "pattern": "engulfing",
+        "dir": 1
+      },
+      {
+        "op": "lte",
+        "a": {
+          "src": "low"
+        },
+        "b": {
+          "op": "ind",
+          "name": "vwap"
+        }
+      },
+      {
+        "op": "gte",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "vwap"
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "session",
+        "start": 1,
+        "end": 23
+      },
+      {
+        "op": "candle",
+        "pattern": "engulfing",
+        "dir": -1
+      },
+      {
+        "op": "gte",
+        "a": {
+          "src": "high"
+        },
+        "b": {
+          "op": "ind",
+          "name": "vwap"
+        }
+      },
+      {
+        "op": "lte",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "vwap"
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "VWAP pullback with reversal candle <master_mind_of_day_trading_how_to_make_money_in_intraday_trading.txt> p.97-100"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "master_mind_of_day_trading_how_to_make_money_in_intraday_trading",
+  "notes": "15-min in book; session VWAP reset 00:00 UTC."
+}

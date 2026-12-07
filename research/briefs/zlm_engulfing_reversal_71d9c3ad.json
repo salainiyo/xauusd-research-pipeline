@@ -1,0 +1,64 @@
+{
+  "name": "zlm_engulfing_reversal",
+  "title": "Engulfing reversal in counter-trend",
+  "archetype": "generated_dsl",
+  "premise": "A candle body that engulfs the prior opposite body in a counter-trend marks control transfer and reverses.",
+  "edge_hypothesis": "A candle body that engulfs the prior opposite body in a counter-trend marks control transfer and reverses.",
+  "regime": "trading mastermind become a trading expe",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "candle",
+        "pattern": "engulfing",
+        "dir": 1
+      },
+      {
+        "op": "trend",
+        "dir": -1,
+        "n": 10
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "candle",
+        "pattern": "engulfing",
+        "dir": -1
+      },
+      {
+        "op": "trend",
+        "dir": 1,
+        "n": 10
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Engulfing reversal in counter-trend <trading_mastermind_become_a_trading_expert_from_scratch_by_zebralearn.txt> p.72-74"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "trading_mastermind_become_a_trading_expert_from_scratch_by_zebralearn",
+  "notes": "Prior-trend length (10) is our proxy; engulfing is the literal event."
+}

@@ -1,0 +1,182 @@
+{
+  "firm": "city_traders_imperium",
+  "as_of": "2026-12-05",
+  "account_size": 10000,
+  "profitable_day_threshold": 50,
+  "programs": {
+    "1step": {
+      "fee": 79,
+      "phases": [
+        {
+          "name": "P1",
+          "target": 800,
+          "daily_dd": null,
+          "max_dd": 500,
+          "max_dd_type": "trail_fixed_amount_balance",
+          "trail_amount": 500,
+          "min_profitable_days": 3,
+          "consistency": null
+        }
+      ],
+      "leverage": {
+        "fx": 30,
+        "metals": 10,
+        "indices": 10,
+        "energies": 10,
+        "crypto": 2,
+        "verified": "ESTIMATE"
+      },
+      "news": {
+        "eval": "allowed",
+        "funded": "allowed",
+        "window_min": 0
+      },
+      "ea": {
+        "eval": "any",
+        "funded": "any",
+        "addon": false
+      },
+      "payout": {
+        "split": 0.8,
+        "first_day": 7,
+        "cycle": "monthly_then_vip",
+        "min": 100,
+        "conditions": "7 winning days; 2% or $100",
+        "refund": false,
+        "withdrawal_floor_drop": "floor_minus_withdrawal"
+      },
+      "stop_loss_seconds": 60,
+      "hedging": "cross_account_and_correlated_symbols_banned",
+      "martingale": "allowed_1step_max_2pct_risk_per_idea",
+      "inactivity_days": 30
+    },
+    "2step": {
+      "fee": 99,
+      "phases": [
+        {
+          "name": "P1",
+          "target": 1000,
+          "daily_dd": 500,
+          "daily_basis": "day_start_balance",
+          "max_dd": 1000,
+          "max_dd_type": "static",
+          "min_profitable_days": 3,
+          "consistency": null
+        },
+        {
+          "name": "P2",
+          "target": 500,
+          "daily_dd": 500,
+          "daily_basis": "day_start_balance",
+          "max_dd": 1000,
+          "max_dd_type": "static",
+          "min_profitable_days": 3,
+          "consistency": null
+        },
+        {
+          "name": "FUNDED",
+          "target": 0,
+          "daily_dd": 500,
+          "daily_basis": "day_start_balance",
+          "max_dd": 1000,
+          "max_dd_type": "static",
+          "min_profitable_days": 0,
+          "consistency": null
+        }
+      ],
+      "leverage": {
+        "fx": 30,
+        "metals": 10,
+        "indices": 10,
+        "energies": 10,
+        "crypto": 2,
+        "verified": "ESTIMATE"
+      },
+      "ea": {
+        "eval": "own",
+        "funded": "own",
+        "source_code_on_request": true
+      },
+      "martingale": "prohibited",
+      "grid": "prohibited",
+      "min_profitable_days": 3
+    },
+    "instant": {
+      "fee": 259,
+      "starting_balance": 5000,
+      "funded_balance": 10000,
+      "phases": [
+        {
+          "name": "FUNDED",
+          "target": 0,
+          "daily_dd": null,
+          "max_dd": 300,
+          "max_dd_type": "static_on_starting_balance",
+          "min_profitable_days": 0,
+          "consistency": 0.2
+        }
+      ],
+      "payout": {
+        "first_day": 5,
+        "split_start": 0.5,
+        "split_funded_max": 1.0
+      },
+      "leverage": {
+        "fx": 30,
+        "metals": 10,
+        "indices": 10,
+        "energies": 10,
+        "crypto": 2,
+        "verified": "ESTIMATE"
+      },
+      "ea": {
+        "eval": "own",
+        "funded": "own"
+      },
+      "inactivity_days": 30
+    },
+    "direct": {
+      "fee": 399,
+      "starting_balance": 10000,
+      "phases": [
+        {
+          "name": "FUNDED",
+          "target": 0,
+          "daily_dd": null,
+          "max_dd": 600,
+          "max_dd_type": "static",
+          "min_profitable_days": 0,
+          "consistency": 0.2
+        }
+      ],
+      "payout": {
+        "first_day": 5,
+        "cycle": "on_demand",
+        "split": 0.7,
+        "split_max": 1.0
+      },
+      "leverage": {
+        "fx": 30,
+        "metals": 10,
+        "indices": 10,
+        "energies": 10,
+        "crypto": 2,
+        "verified": "ESTIMATE"
+      },
+      "ea": {
+        "eval": "own",
+        "funded": "own"
+      },
+      "inactivity_days": 30
+    }
+  },
+  "_source_file": "prop-firms/city-traders-imperium.md",
+  "_source_sha256": "48beffa7d3ee2863f84e9d0229c9c3738b560fc7c21c78ca9bbba40f9eee7a55",
+  "_verification_tags_present": [
+    "ESTIMATE",
+    "PARTIAL",
+    "RESOLVED",
+    "UNVERIFIED"
+  ],
+  "_programs_key": "programs"
+}

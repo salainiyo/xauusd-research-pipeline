@@ -1,0 +1,152 @@
+{
+  "name": "sd_trendline_break_retest",
+  "title": "Trendline-break first continuation retest",
+  "archetype": "generated_dsl",
+  "premise": "After an over-extended trend breaks its line, the retest of the first continuation structure is the reversal entry.",
+  "edge_hypothesis": "After an over-extended trend breaks its line, the retest of the first continuation structure is the reversal entry.",
+  "regime": "supply and demand trading how to master ",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "trend",
+        "dir": -1,
+        "n": 50
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "close"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "donchian_low",
+            "n": 20
+          }
+        }
+      },
+      {
+        "op": "gte",
+        "a": {
+          "src": "high"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "donchian_low",
+            "n": 20
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "donchian_low",
+            "n": 20
+          }
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "trend",
+        "dir": 1,
+        "n": 50
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "close"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "donchian_low",
+            "n": 20
+          }
+        }
+      },
+      {
+        "op": "lte",
+        "a": {
+          "src": "high"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "donchian_low",
+            "n": 20
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "donchian_low",
+            "n": 20
+          }
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 3.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Trendline-break first continuation retest <supply_and_demand_trading_how_to_master_the_trading_zones_by_frank.txt> p.97-107"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "supply_and_demand_trading_how_to_master_the_trading_zones_by_frank",
+  "notes": ">=3 continuation-structure counter and trendline drawing not expressible; swing-level break+retest encodes the principle."
+}

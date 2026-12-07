@@ -1,0 +1,104 @@
+{
+  "name": "wy_spring_test_long",
+  "title": "Wyckoff spring test (no-supply)",
+  "archetype": "generated_dsl",
+  "premise": "After a spring, a low-volume, narrow test that holds above the spring low confirms the offer is exhausted.",
+  "edge_hypothesis": "After a spring, a low-volume, narrow test that holds above the spring low confirms the offer is exhausted.",
+  "regime": "the wyckoff methodology in depth how to ",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "long",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "low"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_low",
+          "n": 20
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "sub",
+          "a": {
+            "src": "low"
+          },
+          "b": {
+            "op": "ind",
+            "name": "donchian_low",
+            "n": 20
+          }
+        },
+        "b": {
+          "op": "mul",
+          "a": {
+            "op": "ind",
+            "name": "atr",
+            "n": 14
+          },
+          "b": {
+            "const": 0.5
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "volume"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "volume"
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "volume"
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "volume"
+          }
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "const": 0
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Wyckoff spring test (no-supply) <the_wyckoff_methodology_in_depth_how_to_trade_financial_markets.txt> p.130-149"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "the_wyckoff_methodology_in_depth_how_to_trade_financial_markets",
+  "notes": "Spring-occurred state not expressible; 'test holds near range low on falling volume' is the proxy. 0.5xATR proximity is declared."
+}

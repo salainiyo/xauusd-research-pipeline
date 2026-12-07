@@ -1,0 +1,106 @@
+{
+  "name": "zl_rsi_vwap_scalp",
+  "title": "RSI extreme at session-VWAP snap-back",
+  "archetype": "generated_dsl",
+  "premise": "Session VWAP as fair-value magnet: RSI extreme while price holds/rejects VWAP gives a quick snap-back.",
+  "edge_hypothesis": "Session VWAP as fair-value magnet: RSI extreme while price holds/rejects VWAP gives a quick snap-back.",
+  "regime": "51 trading strategies by zebra learn",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "op": "ind",
+          "name": "rsi",
+          "n": 14
+        },
+        "b": {
+          "const": 30.0
+        }
+      },
+      {
+        "op": "lte",
+        "a": {
+          "src": "low"
+        },
+        "b": {
+          "op": "ind",
+          "name": "vwap"
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "vwap"
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "rsi",
+          "n": 14
+        },
+        "b": {
+          "const": 70.0
+        }
+      },
+      {
+        "op": "gte",
+        "a": {
+          "src": "high"
+        },
+        "b": {
+          "op": "ind",
+          "name": "vwap"
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "vwap"
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "RSI extreme at session-VWAP snap-back <51_trading_strategies_by_zebra_learn.txt> p.272-279"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "51_trading_strategies_by_zebra_learn",
+  "notes": "Session VWAP (reset 00:00 UTC); the book's NSE anchor differs."
+}

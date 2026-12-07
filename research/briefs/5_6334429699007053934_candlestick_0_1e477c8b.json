@@ -1,0 +1,70 @@
+{
+  "name": "5_6334429699007053934 candlestick 0",
+  "title": "5_6334429699007053934 \u2014 candlestick",
+  "archetype": "generated_dsl",
+  "premise": "Candlestick reversal/continuation signal filtered by trend.",
+  "edge_hypothesis": "Passages on 'candlestick' describe a repeatable behaviour; the rule template tests it on XAUUSD.",
+  "regime": "candlestick",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "candle",
+        "pattern": "engulfing",
+        "dir": 1
+      },
+      {
+        "op": "trend",
+        "dir": 1,
+        "n": 200
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "candle",
+        "pattern": "engulfing",
+        "dir": -1
+      },
+      {
+        "op": "trend",
+        "dir": -1,
+        "n": 200
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.5,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 3.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "5_6334429699007053934 <5_6334429699007053934.pdf> ch.PART ONE Chart Patterns 9 p.340",
+    "5_6334429699007053934 <5_6334429699007053934.pdf> ch.PART ONE Chart Patterns 9 p.533",
+    "5_6334429699007053934 <5_6334429699007053934.pdf> ch.PART ONE Chart Patterns 9 p.348"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0,
+      1,
+      2
+    ],
+    "entry_short": [
+      0,
+      1,
+      2
+    ]
+  },
+  "derived": true,
+  "source_book": "5_6334429699007053934.pdf",
+  "notes": "auto variant {'n_dc': 30, 'n_fast': 34, 'n_slow': 100, 'rsi_n': 3, 'lo': 15.0, 'hi': 85.0, 'vol_mult': 1.3, 'sl_value': 2.5, 'rr': 3.0}"
+}

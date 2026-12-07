@@ -1,0 +1,92 @@
+{
+  "name": "John Burford Tramline Trading A practica inside_bar_breakout 0",
+  "title": "John Burford Tramline Trading A practical guide to swing tra \u2014 inside_bar_breakout",
+  "archetype": "generated_dsl",
+  "premise": "Enter when a prior inside bar breaks (compression -> expansion).",
+  "edge_hypothesis": "Passages on 'inside_bar_breakout' describe a repeatable behaviour; the rule template tests it on XAUUSD.",
+  "regime": "inside_bar_breakout",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lag",
+        "n": 1,
+        "a": {
+          "op": "candle",
+          "pattern": "inside"
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "high"
+          }
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lag",
+        "n": 1,
+        "a": {
+          "op": "candle",
+          "pattern": "inside"
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "low"
+          }
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 1.5,
+  "risk_cash": 50.0,
+  "citations": [
+    "John Burford Tramline Trading A practical guide to swing trading <John_Burford_Tramline_Trading_A_practical_guide_to_swing_trading.pdf> ch.Part 3: My Trading Diary p.228",
+    "John Burford Tramline Trading A practical guide to swing trading <John_Burford_Tramline_Trading_A_practical_guide_to_swing_trading.pdf> ch.Part 1: The Tramline Trading Method p.85",
+    "John Burford Tramline Trading A practical guide to swing trading <John_Burford_Tramline_Trading_A_practical_guide_to_swing_trading.pdf> ch.Part 2: How To Trade The Tramline Method p.120"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0,
+      1,
+      2
+    ],
+    "entry_short": [
+      0,
+      1,
+      2
+    ]
+  },
+  "derived": true,
+  "source_book": "John_Burford_Tramline_Trading_A_practical_guide_to_swing_trading.pdf",
+  "notes": "auto variant {'n_dc': 55, 'n_fast': 21, 'n_slow': 200, 'rsi_n': 2, 'lo': 5.0, 'hi': 95.0, 'vol_mult': 1.8, 'sl_value': 2.0, 'rr': 1.5}"
+}

@@ -1,0 +1,90 @@
+{
+  "name": "zl_supertrend_rsi_positional",
+  "title": "Supertrend flip + RSI 60/40 positional",
+  "archetype": "generated_dsl",
+  "premise": "RSI leaving the 40-60 zone with a Supertrend flip confirms a positional trend entry.",
+  "edge_hypothesis": "RSI leaving the 40-60 zone with a Supertrend flip confirms a positional trend entry.",
+  "regime": "51 trading strategies by zebra learn",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "cross_above",
+        "a": {
+          "op": "ind",
+          "name": "rsi",
+          "n": 14
+        },
+        "b": {
+          "const": 60.0
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "supertrend",
+          "n": 10,
+          "mult": 3.0
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "cross_below",
+        "a": {
+          "op": "ind",
+          "name": "rsi",
+          "n": 14
+        },
+        "b": {
+          "const": 40.0
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "supertrend",
+          "n": 10,
+          "mult": 3.0
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 3.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Supertrend flip + RSI 60/40 positional <51_trading_strategies_by_zebra_learn.txt> p.230-237"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "51_trading_strategies_by_zebra_learn",
+  "notes": "Supertrend/RSI periods not stated (10,3 / 14 assumed)."
+}

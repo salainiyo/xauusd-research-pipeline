@@ -1,0 +1,114 @@
+{
+  "name": "carter_propulsion_ema_pullback",
+  "title": "8/21 EMA propulsion pullback",
+  "archetype": "generated_dsl",
+  "premise": "After the 8 EMA crosses the 21 EMA, pullbacks to the 8 EMA with the trend offer entries on a fixed percent grid.",
+  "edge_hypothesis": "After the 8 EMA crosses the 21 EMA, pullbacks to the 8 EMA with the trend offer entries on a fixed percent grid.",
+  "regime": "mastering the trade proven techniques fo",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "ema",
+          "n": 8
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 21
+        }
+      },
+      {
+        "op": "lte",
+        "a": {
+          "src": "low"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 8
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 21
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "op": "ind",
+          "name": "ema",
+          "n": 8
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 21
+        }
+      },
+      {
+        "op": "gte",
+        "a": {
+          "src": "high"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 8
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 21
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "8/21 EMA propulsion pullback <mastering_the_trade_proven_techniques_for_profiting_from_intraday.txt> p.373-376"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "mastering_the_trade_proven_techniques_for_profiting_from_intraday",
+  "notes": "Percent stop/target (0.5%/1%) engine-level; pullback = EMA8 touch with close on trend side of EMA21."
+}

@@ -1,0 +1,142 @@
+{
+  "name": "zl_donchian_pullback_retouch",
+  "title": "Donchian touch, pullback, re-break",
+  "archetype": "generated_dsl",
+  "premise": "After touching the Donchian band, a 3-4 bar pullback that holds and a re-break of the band resumes the move.",
+  "edge_hypothesis": "After touching the Donchian band, a 3-4 bar pullback that holds and a re-break of the band resumes the move.",
+  "regime": "51 trading strategies by zebra learn",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gte",
+        "a": {
+          "op": "lag",
+          "n": 3,
+          "a": {
+            "src": "high"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 3,
+          "a": {
+            "op": "ind",
+            "name": "donchian_high",
+            "n": 20
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "low"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "donchian_high",
+            "n": 20
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_high",
+          "n": 20
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lte",
+        "a": {
+          "op": "lag",
+          "n": 3,
+          "a": {
+            "src": "low"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 3,
+          "a": {
+            "op": "ind",
+            "name": "donchian_low",
+            "n": 20
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "high"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "donchian_low",
+            "n": 20
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_low",
+          "n": 20
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.5,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Donchian touch, pullback, re-break <51_trading_strategies_by_zebra_learn.txt> p.204-211"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "51_trading_strategies_by_zebra_learn",
+  "notes": "Channel length not stated (20 assumed)."
+}

@@ -1,0 +1,99 @@
+{
+  "name": "zl_triangle_volume_breakout",
+  "title": "Triangle/range contraction breakout on volume",
+  "archetype": "generated_dsl",
+  "premise": "After a contraction (range < 5% of price) a high-volume bullish breakout continues the trend.",
+  "edge_hypothesis": "After a contraction (range < 5% of price) a high-volume bullish breakout continues the trend.",
+  "regime": "51 trading strategies by zebra learn",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "long",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "trend",
+        "dir": 1,
+        "n": 50
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "div",
+          "a": {
+            "op": "sub",
+            "a": {
+              "op": "ind",
+              "name": "bb_upper",
+              "n": 20,
+              "k": 2.0
+            },
+            "b": {
+              "op": "ind",
+              "name": "bb_lower",
+              "n": 20,
+              "k": 2.0
+            }
+          },
+          "b": {
+            "src": "close"
+          }
+        },
+        "b": {
+          "const": 0.05
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_high",
+          "n": 20
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "src": "open"
+        }
+      },
+      {
+        "op": "volume_confirm",
+        "n": 20,
+        "mult": 1.5
+      }
+    ]
+  },
+  "entry_short": {
+    "const": 0
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Triangle/range contraction breakout on volume <51_trading_strategies_by_zebra_learn.txt> p.42-50"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "51_trading_strategies_by_zebra_learn",
+  "notes": "Triangle trendlines not expressible; contraction+breakout is the declared proxy. Long-only cash-market strategy."
+}

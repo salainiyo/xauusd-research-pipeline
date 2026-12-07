@@ -1,0 +1,104 @@
+{
+  "name": "wy_utad_test_short",
+  "title": "Wyckoff UTAD test (no-demand)",
+  "archetype": "generated_dsl",
+  "premise": "After a UTAD, a rally that halts below the UTAD high on reduced range and volume is the professional short entry.",
+  "edge_hypothesis": "After a UTAD, a rally that halts below the UTAD high on reduced range and volume is the professional short entry.",
+  "regime": "the wyckoff methodology in depth how to ",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "short",
+  "entry_long": {
+    "const": 0
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "src": "high"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_high",
+          "n": 20
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "sub",
+          "a": {
+            "op": "ind",
+            "name": "donchian_high",
+            "n": 20
+          },
+          "b": {
+            "src": "high"
+          }
+        },
+        "b": {
+          "op": "mul",
+          "a": {
+            "op": "ind",
+            "name": "atr",
+            "n": 14
+          },
+          "b": {
+            "const": 0.5
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "volume"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "volume"
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "volume"
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "volume"
+          }
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Wyckoff UTAD test (no-demand) <the_wyckoff_methodology_in_depth_how_to_trade_financial_markets.txt> p.132-200"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "the_wyckoff_methodology_in_depth_how_to_trade_financial_markets",
+  "notes": "UTAD-state tracking judgmental; proximity 0.5xATR declared."
+}

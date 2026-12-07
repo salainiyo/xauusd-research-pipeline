@@ -1,0 +1,100 @@
+{
+  "name": "mmea_618_failure",
+  "title": "61.8% measured-move failure reversal",
+  "archetype": "generated_dsl",
+  "premise": "A 61.8% retracement breach of the prevailing swing fails the series and marks the start of the opposite trend.",
+  "edge_hypothesis": "A 61.8% retracement breach of the prevailing swing fails the series and marks the start of the opposite trend.",
+  "regime": "trading the measured move a path to trad",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "gt",
+    "a": {
+      "src": "close"
+    },
+    "b": {
+      "op": "sub",
+      "a": {
+        "op": "ind",
+        "name": "donchian_high",
+        "n": 40
+      },
+      "b": {
+        "op": "mul",
+        "a": {
+          "op": "sub",
+          "a": {
+            "op": "ind",
+            "name": "donchian_high",
+            "n": 40
+          },
+          "b": {
+            "op": "ind",
+            "name": "donchian_low",
+            "n": 40
+          }
+        },
+        "b": {
+          "const": 0.382
+        }
+      }
+    }
+  },
+  "entry_short": {
+    "op": "lt",
+    "a": {
+      "src": "close"
+    },
+    "b": {
+      "op": "add",
+      "a": {
+        "op": "ind",
+        "name": "donchian_low",
+        "n": 40
+      },
+      "b": {
+        "op": "mul",
+        "a": {
+          "op": "sub",
+          "a": {
+            "op": "ind",
+            "name": "donchian_high",
+            "n": 40
+          },
+          "b": {
+            "op": "ind",
+            "name": "donchian_low",
+            "n": 40
+          }
+        },
+        "b": {
+          "const": 0.382
+        }
+      }
+    }
+  },
+  "filters": null,
+  "sl_mode": "fixed",
+  "sl_value": 1.2,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "61.8% measured-move failure reversal <trading_the_measured_move_a_path_to_trading_success_in_a_world_of.txt> p.34-102"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "trading_the_measured_move_a_path_to_trading_success_in_a_world_of",
+  "notes": "Swing anchors judgmental; 40-bar donchian window proxy."
+}

@@ -1,0 +1,92 @@
+{
+  "name": "zlm_ema_cross_adx",
+  "title": "9/18 EMA cross with ADX>25 filter",
+  "archetype": "generated_dsl",
+  "premise": "Short/long EMA crossovers in trendy markets; ADX>25 removes the sideways whipsaw.",
+  "edge_hypothesis": "Short/long EMA crossovers in trendy markets; ADX>25 removes the sideways whipsaw.",
+  "regime": "trading mastermind become a trading expe",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "cross_above",
+        "a": {
+          "op": "ind",
+          "name": "ema",
+          "n": 9
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 18
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "adx",
+          "n": 14
+        },
+        "b": {
+          "const": 25.0
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "cross_below",
+        "a": {
+          "op": "ind",
+          "name": "ema",
+          "n": 9
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 18
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "adx",
+          "n": 14
+        },
+        "b": {
+          "const": 25.0
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "9/18 EMA cross with ADX>25 filter <trading_mastermind_become_a_trading_expert_from_scratch_by_zebralearn.txt> p.121-175"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "trading_mastermind_become_a_trading_expert_from_scratch_by_zebralearn",
+  "notes": "9/18 EMA and ADX>25 literal; ADX period 14 assumed."
+}

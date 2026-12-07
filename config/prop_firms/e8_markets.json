@@ -1,0 +1,238 @@
+{
+  "firm": "e8_markets",
+  "as_of": "2026-12-05",
+  "account_size": 10000,
+  "profitable_day_threshold": 50,
+  "lineup_note": "all current products are single-phase; no instant/2-step",
+  "programs": {
+    "e8_pro": {
+      "fee": 68,
+      "fee_verified": "VARIES",
+      "phases": [
+        {
+          "name": "P1",
+          "target": 800,
+          "daily_dd": 250,
+          "daily_basis": "initial_balance",
+          "max_dd": 800,
+          "max_dd_type": "static",
+          "daily_profit_cap": 200,
+          "min_profitable_days": 0,
+          "consistency": null
+        },
+        {
+          "name": "FUNDED",
+          "target": 0,
+          "daily_dd": 250,
+          "daily_basis": "initial_balance",
+          "max_dd": 800,
+          "max_dd_type": "static_then_initial_after_first_payout",
+          "daily_profit_cap": 200,
+          "min_profitable_days": 0,
+          "consistency": null
+        }
+      ],
+      "leverage": {
+        "fx": 30,
+        "indices": 15,
+        "metals": 15
+      },
+      "news": {
+        "eval": "unrestricted",
+        "funded": "unrestricted",
+        "window_min": 0
+      },
+      "ea": {
+        "eval": "allowed",
+        "funded": "allowed",
+        "addon": false,
+        "one_strategy_per_user": true
+      },
+      "payout": {
+        "split": 0.8,
+        "first_day": 1,
+        "cycle_days": 1,
+        "min": 100,
+        "payout_fraction": 0.5,
+        "buffer_fraction": 0.5,
+        "refund": false
+      },
+      "martingale": "allowed",
+      "inactivity_days": 60
+    },
+    "e8_classic": {
+      "fee": 119,
+      "fee_verified": "PARTIAL",
+      "variants": {
+        "with_daily": 119,
+        "no_daily": 129
+      },
+      "phases": [
+        {
+          "name": "P1",
+          "target": 800,
+          "daily_dd": 200,
+          "daily_basis": "max_balance_equity_day_start",
+          "daily_variant": "optional_none",
+          "max_dd": 400,
+          "max_dd_type": "static",
+          "min_profitable_days": 0,
+          "consistency": null
+        }
+      ],
+      "leverage": {
+        "fx": 25,
+        "indices": 30,
+        "metals": 20,
+        "energy": 10,
+        "btc": 15,
+        "eth": 15,
+        "crypto_other": 3,
+        "stocks": 5
+      },
+      "news": {
+        "eval": "unrestricted",
+        "funded": "profit_cap_40pct",
+        "window_min": 5
+      },
+      "ea": {
+        "eval": "allowed",
+        "funded": "allowed"
+      },
+      "payout": {
+        "split": 0.8,
+        "cycle_days": 1,
+        "min": 100
+      },
+      "inactivity_days": 60
+    },
+    "e8_one": {
+      "fee": 88,
+      "fee_verified": "PARTIAL",
+      "phases": [
+        {
+          "name": "P1",
+          "target": 600,
+          "daily_dd": 300,
+          "daily_basis": "day_start_balance",
+          "max_dd": 400,
+          "max_dd_type": "trail_fixed_amount_closed_balance_capped_at_initial",
+          "trail_amount": 400,
+          "min_profitable_days": 0,
+          "consistency": null
+        },
+        {
+          "name": "FUNDED",
+          "target": 0,
+          "daily_dd": 300,
+          "daily_basis": "day_start_balance",
+          "max_dd": 400,
+          "max_dd_type": "trail_fixed_amount_closed_balance_capped_at_initial",
+          "trail_amount": 400,
+          "min_profitable_days": 0,
+          "consistency": 0.4,
+          "payout_gate": "net_profit_gt_50pct_daily_dd"
+        }
+      ],
+      "leverage": {
+        "fx": 30,
+        "indices": 15,
+        "metals": 15,
+        "crypto": 1
+      },
+      "news": {
+        "eval": "unrestricted",
+        "funded": "window_ban_5min",
+        "window_min": 5
+      },
+      "ea": {
+        "eval": "allowed",
+        "funded": "allowed"
+      },
+      "inactivity_days": 60
+    },
+    "e8_zero": {
+      "fee": null,
+      "fee_verified": "UNVERIFIED",
+      "market": "futures",
+      "available_at_10k": false,
+      "sizes": [
+        "25000",
+        "50000",
+        "100000",
+        "150000",
+        "200000"
+      ],
+      "targets": [
+        1500,
+        3000,
+        6500,
+        9000,
+        13500
+      ],
+      "daily_dd": null,
+      "max_dd_type": "trail_eod_dynamic",
+      "dd_by_size": [
+        1000,
+        1500,
+        3000,
+        3990,
+        6000
+      ],
+      "consistency": {
+        "challenge": 0.4,
+        "performance": null
+      },
+      "max_payouts": 4,
+      "weekend_hold": false,
+      "overnight_hold": false,
+      "ea": "not_allowed",
+      "news": "allowed",
+      "split": 0.8
+    },
+    "e8_signature": {
+      "fee": null,
+      "fee_verified": "UNVERIFIED",
+      "market": "futures",
+      "available_at_10k": false,
+      "sizes": [
+        "25000",
+        "50000",
+        "100000",
+        "150000"
+      ],
+      "target_pct": 0.06,
+      "dd_by_size": [
+        1000,
+        2000,
+        3000,
+        4000
+      ],
+      "max_dd_type": "trail_eod_dynamic",
+      "daily_limit": "soft_pause_performance",
+      "daily_pause_pct": 0.02,
+      "min_payout_net": 100,
+      "payout_spacing_profitable_days": 5,
+      "payout_spacing_min_pct": 0.003,
+      "consistency": {
+        "challenge": null,
+        "performance": 0.35
+      },
+      "weekend_hold": false,
+      "overnight_hold": false,
+      "ea": "classic_perpetual_only",
+      "news": "allowed",
+      "split": 0.8
+    }
+  },
+  "_source_file": "prop-firms/e8-markets.md",
+  "_source_sha256": "5a8c81b453ebbf8873202394ef9d6d2c44f40a29921eca017fe3484a420eb80b",
+  "_verification_tags_present": [
+    "ESTIMATE",
+    "PARTIAL",
+    "RESOLVED",
+    "UNVERIFIED",
+    "VARIES"
+  ],
+  "_programs_key": "programs"
+}

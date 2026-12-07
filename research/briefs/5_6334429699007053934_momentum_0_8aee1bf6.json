@@ -1,0 +1,94 @@
+{
+  "name": "5_6334429699007053934 momentum 0",
+  "title": "5_6334429699007053934 \u2014 momentum",
+  "archetype": "generated_dsl",
+  "premise": "Follow positive/negative rate-of-change with trend alignment.",
+  "edge_hypothesis": "Passages on 'momentum' describe a repeatable behaviour; the rule template tests it on XAUUSD.",
+  "regime": "momentum",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "roc",
+          "n": 10
+        },
+        "b": {
+          "const": 0
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 34
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "op": "ind",
+          "name": "roc",
+          "n": 10
+        },
+        "b": {
+          "const": 0
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 34
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.5,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 3.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "5_6334429699007053934 <5_6334429699007053934.pdf> ch.PART ONE Chart Patterns 9 p.365",
+    "5_6334429699007053934 <5_6334429699007053934.pdf> ch.PART ONE Chart Patterns 9 p.93",
+    "5_6334429699007053934 <5_6334429699007053934.pdf> ch.PART ONE Chart Patterns 9 p.497"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0,
+      1,
+      2
+    ],
+    "entry_short": [
+      0,
+      1,
+      2
+    ]
+  },
+  "derived": true,
+  "source_book": "5_6334429699007053934.pdf",
+  "notes": "auto variant {'n_dc': 30, 'n_fast': 34, 'n_slow': 100, 'rsi_n': 3, 'lo': 15.0, 'hi': 85.0, 'vol_mult': 1.3, 'sl_value': 2.5, 'rr': 3.0}"
+}

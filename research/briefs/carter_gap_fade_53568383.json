@@ -1,0 +1,72 @@
+{
+  "name": "carter_gap_fade",
+  "title": "Opening gap fade to prior extreme",
+  "archetype": "generated_dsl",
+  "premise": "Opening gaps in index futures fill the same day; fade a gap beyond the prior day's extreme.",
+  "edge_hypothesis": "Opening gaps in index futures fill the same day; fade a gap beyond the prior day's extreme.",
+  "regime": "mastering the trade proven techniques fo",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "session",
+        "start": 13,
+        "end": 15
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "open"
+        },
+        "b": {
+          "op": "prev_day_low"
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "session",
+        "start": 13,
+        "end": 15
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "open"
+        },
+        "b": {
+          "op": "prev_day_high"
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 1.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Opening gap fade to prior extreme <mastering_the_trade_proven_techniques_for_profiting_from_intraday.txt> p.172-176"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "mastering_the_trade_proven_techniques_for_profiting_from_intraday",
+  "notes": "Prior-session close not a primitive; gap-beyond-prior-extreme is a stronger condition than the book's 1-pt minimum."
+}

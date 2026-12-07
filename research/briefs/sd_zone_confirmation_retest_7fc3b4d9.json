@@ -1,0 +1,118 @@
+{
+  "name": "sd_zone_confirmation_retest",
+  "title": "Supply/demand zone pierce-and-reject",
+  "archetype": "generated_dsl",
+  "premise": "Price pierces a fresh zone and a momentum candle closes back out of it; enter with the zone edge defining risk.",
+  "edge_hypothesis": "Price pierces a fresh zone and a momentum candle closes back out of it; enter with the zone edge defining risk.",
+  "regime": "supply and demand trading how to master ",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lte",
+        "a": {
+          "src": "low"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_low",
+          "n": 20
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_low",
+          "n": 20
+        }
+      },
+      {
+        "op": "or",
+        "args": [
+          {
+            "op": "candle",
+            "pattern": "engulfing",
+            "dir": 1
+          },
+          {
+            "op": "candle",
+            "pattern": "pin",
+            "dir": 1
+          }
+        ]
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gte",
+        "a": {
+          "src": "high"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_high",
+          "n": 20
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_high",
+          "n": 20
+        }
+      },
+      {
+        "op": "or",
+        "args": [
+          {
+            "op": "candle",
+            "pattern": "engulfing",
+            "dir": -1
+          },
+          {
+            "op": "candle",
+            "pattern": "pin",
+            "dir": -1
+          }
+        ]
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 3.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Supply/demand zone pierce-and-reject <supply_and_demand_trading_how_to_master_the_trading_zones_by_frank.txt> p.33-87"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "supply_and_demand_trading_how_to_master_the_trading_zones_by_frank",
+  "notes": "Zone detection proxied by donchian(20); base-count/ERC/freshness scoring not expressible."
+}

@@ -1,0 +1,76 @@
+{
+  "name": "mm_swing_breakout",
+  "title": "Swing-structure breakout (session)",
+  "archetype": "generated_dsl",
+  "premise": "With a small/medium IB in place, a close through the last swing extreme continues the session trend.",
+  "edge_hypothesis": "With a small/medium IB in place, a close through the last swing extreme continues the session trend.",
+  "regime": "master mind of day trading how to make m",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "session",
+        "start": 1,
+        "end": 23
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_high",
+          "n": 4
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "session",
+        "start": 1,
+        "end": 23
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_low",
+          "n": 4
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Swing-structure breakout (session) <master_mind_of_day_trading_how_to_make_money_in_intraday_trading.txt> p.100-103"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "master_mind_of_day_trading_how_to_make_money_in_intraday_trading",
+  "notes": "Fractal swing pivots not a primitive; donchian(4) close-break proxy (distinct from mm_ib_breakout's high/low trigger)."
+}

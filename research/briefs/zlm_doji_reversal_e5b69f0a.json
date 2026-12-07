@@ -1,0 +1,64 @@
+{
+  "name": "zlm_doji_reversal",
+  "title": "Doji reversal after directional move",
+  "archetype": "generated_dsl",
+  "premise": "A doji after a directional move signals the controlling side losing grip; the next bar confirms the reversal.",
+  "edge_hypothesis": "A doji after a directional move signals the controlling side losing grip; the next bar confirms the reversal.",
+  "regime": "trading mastermind become a trading expe",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "candle",
+        "pattern": "doji",
+        "dir": 1
+      },
+      {
+        "op": "trend",
+        "dir": -1,
+        "n": 10
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "candle",
+        "pattern": "doji",
+        "dir": -1
+      },
+      {
+        "op": "trend",
+        "dir": 1,
+        "n": 10
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Doji reversal after directional move <trading_mastermind_become_a_trading_expert_from_scratch_by_zebralearn.txt> p.63-66"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "trading_mastermind_become_a_trading_expert_from_scratch_by_zebralearn",
+  "notes": "Open-vs-doji-close confirmation happens at fill time; dropped in the bar-close engine (next-open entry after doji)."
+}

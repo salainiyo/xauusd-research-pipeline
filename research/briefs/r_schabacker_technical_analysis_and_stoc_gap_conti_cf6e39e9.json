@@ -1,0 +1,132 @@
+{
+  "name": "R Schabacker Technical Analysis and Stoc gap_continuation 0",
+  "title": "R Schabacker Technical Analysis and Stock Market Profits Har \u2014 gap_continuation",
+  "archetype": "generated_dsl",
+  "premise": "Trade in the direction of a gap that continues.",
+  "edge_hypothesis": "Passages on 'gap_continuation' describe a repeatable behaviour; the rule template tests it on XAUUSD.",
+  "regime": "gap_continuation",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "open"
+        },
+        "b": {
+          "op": "mul",
+          "a": {
+            "op": "lag",
+            "n": 1,
+            "a": {
+              "src": "close"
+            }
+          },
+          "b": {
+            "const": 1.002
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "src": "open"
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "high"
+          }
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "src": "open"
+        },
+        "b": {
+          "op": "mul",
+          "a": {
+            "op": "lag",
+            "n": 1,
+            "a": {
+              "src": "close"
+            }
+          },
+          "b": {
+            "const": 0.998
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "src": "open"
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "low"
+          }
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.5,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 1.5,
+  "risk_cash": 50.0,
+  "citations": [
+    "R Schabacker Technical Analysis and Stock Market Profits Harriman <R_Schabacker_Technical_Analysis_and_Stock_Market_Profits_Harriman.pdf> ch.? p.286",
+    "R Schabacker Technical Analysis and Stock Market Profits Harriman <R_Schabacker_Technical_Analysis_and_Stock_Market_Profits_Harriman.pdf> ch.? p.440",
+    "R Schabacker Technical Analysis and Stock Market Profits Harriman <R_Schabacker_Technical_Analysis_and_Stock_Market_Profits_Harriman.pdf> ch.? p.358"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0,
+      1,
+      2
+    ],
+    "entry_short": [
+      0,
+      1,
+      2
+    ]
+  },
+  "derived": true,
+  "source_book": "R_Schabacker_Technical_Analysis_and_Stock_Market_Profits_Harriman.pdf",
+  "notes": "auto variant {'n_dc': 15, 'n_fast': 30, 'n_slow': 250, 'rsi_n': 4, 'lo': 20.0, 'hi': 80.0, 'vol_mult': 1.1, 'sl_value': 1.5, 'rr': 1.5}"
+}

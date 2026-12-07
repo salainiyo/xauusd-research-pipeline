@@ -1,0 +1,165 @@
+{
+  "firm": "funded_trading_plus",
+  "as_of": "2026-12-05",
+  "account_size": 10000,
+  "profitable_day_threshold": 50,
+  "programs": {
+    "2step_classic": {
+      "fee": 89,
+      "fee_verified": "ESTIMATE",
+      "phases": [
+        {
+          "name": "P1",
+          "target": 700,
+          "daily_dd": 400,
+          "daily_basis": "prior_day_closed_balance",
+          "reset": "23:59_server",
+          "max_dd": 800,
+          "max_dd_type": "static",
+          "min_profitable_days": 0,
+          "consistency": 0.35,
+          "symbol_loss_limit": 300
+        },
+        {
+          "name": "P2",
+          "target": 700,
+          "daily_dd": 400,
+          "daily_basis": "prior_day_closed_balance",
+          "reset": "23:59_server",
+          "max_dd": 800,
+          "max_dd_type": "static",
+          "min_profitable_days": 0,
+          "consistency": 0.35,
+          "symbol_loss_limit": 300
+        },
+        {
+          "name": "FUNDED",
+          "target": 0,
+          "daily_dd": 400,
+          "daily_basis": "prior_day_closed_balance",
+          "reset": "23:59_server",
+          "max_dd": 800,
+          "max_dd_type": "static",
+          "min_profitable_days": 0,
+          "consistency": 0.5,
+          "symbol_loss_limit": 300
+        }
+      ],
+      "leverage": {
+        "fx": 50,
+        "metals": 20,
+        "indices": 20,
+        "energies": 5,
+        "crypto": 2
+      },
+      "news": {
+        "eval": "allowed",
+        "funded": "allowed",
+        "window_min": 0
+      },
+      "ea": {
+        "eval": "allowed",
+        "funded": "allowed",
+        "addon": false
+      },
+      "payout": {
+        "split": 0.8,
+        "first_day": 10,
+        "cycle_days": 10,
+        "min": 100,
+        "refund": false
+      },
+      "inactivity_days": 30
+    },
+    "1step_express": {
+      "fee": 99,
+      "fee_verified": "ESTIMATE",
+      "phases": [
+        {
+          "name": "P1",
+          "target": 1000,
+          "daily_dd": 400,
+          "daily_basis": "prior_day_closed_balance",
+          "reset": "23:59_server",
+          "max_dd": 600,
+          "max_dd_type": "trail_fixed_amount_capped_at_initial",
+          "trail_amount": 600,
+          "min_profitable_days": 0,
+          "min_days_verified": "RESOLVED_none",
+          "consistency": null,
+          "consistency_verified": "UNVERIFIED"
+        }
+      ],
+      "leverage": {
+        "fx": 30
+      },
+      "news": {
+        "eval": "allowed",
+        "funded": "allowed",
+        "window_min": 0
+      },
+      "ea": {
+        "eval": "allowed",
+        "funded": "allowed",
+        "addon": false
+      },
+      "payout": {
+        "split": 0.8,
+        "first_day": 0,
+        "cycle_days": 7,
+        "min": 50,
+        "refund": false
+      },
+      "inactivity_days": 30
+    },
+    "instant": {
+      "fee": 429,
+      "fee_verified": "ESTIMATE",
+      "phases": [
+        {
+          "name": "FUNDED",
+          "target": 0,
+          "daily_dd": 600,
+          "daily_basis": "max_prior_close_and_1700_EST_equity",
+          "reset": "17:00_EST",
+          "max_dd": 600,
+          "max_dd_type": "trail_fixed_amount_capped_at_initial",
+          "trail_amount": 600,
+          "min_profitable_days": 0,
+          "consistency": null
+        }
+      ],
+      "leverage": {
+        "fx": 30
+      },
+      "news": {
+        "eval": "allowed",
+        "funded": "allowed",
+        "window_min": 0
+      },
+      "ea": {
+        "eval": "allowed",
+        "funded": "allowed",
+        "addon": false
+      },
+      "payout": {
+        "split": 0.8,
+        "first_day": 0,
+        "cycle_days": 7,
+        "min": 50,
+        "refund": false
+      },
+      "weekend_hold": false,
+      "weekend_flat_by": "16:30_EST_Friday",
+      "swap_free": true
+    }
+  },
+  "_source_file": "prop-firms/funded-trading-plus.md",
+  "_source_sha256": "3a7a92b8579534f5af5a38eac337b3876a4fbec05c9d886dff8eb4bd7308b06e",
+  "_verification_tags_present": [
+    "ESTIMATE",
+    "RESOLVED",
+    "UNVERIFIED"
+  ],
+  "_programs_key": "programs"
+}

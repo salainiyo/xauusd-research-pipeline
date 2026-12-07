@@ -1,0 +1,138 @@
+{
+  "name": "carter_pivot_pullback",
+  "title": "Floor-pivot first-retracement",
+  "archetype": "generated_dsl",
+  "premise": "After price penetrates the prior-day midpoint pivot, the first retracement to it continues in the direction of the break.",
+  "edge_hypothesis": "After price penetrates the prior-day midpoint pivot, the first retracement to it continues in the direction of the break.",
+  "regime": "mastering the trade proven techniques fo",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "session",
+        "start": 13,
+        "end": 20
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "div",
+          "a": {
+            "op": "add",
+            "a": {
+              "op": "prev_day_high"
+            },
+            "b": {
+              "op": "prev_day_low"
+            }
+          },
+          "b": {
+            "const": 2.0
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "low"
+        },
+        "b": {
+          "op": "div",
+          "a": {
+            "op": "add",
+            "a": {
+              "op": "prev_day_high"
+            },
+            "b": {
+              "op": "prev_day_low"
+            }
+          },
+          "b": {
+            "const": 2.0
+          }
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "session",
+        "start": 13,
+        "end": 20
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "div",
+          "a": {
+            "op": "add",
+            "a": {
+              "op": "prev_day_high"
+            },
+            "b": {
+              "op": "prev_day_low"
+            }
+          },
+          "b": {
+            "const": 2.0
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "high"
+        },
+        "b": {
+          "op": "div",
+          "a": {
+            "op": "add",
+            "a": {
+              "op": "prev_day_high"
+            },
+            "b": {
+              "op": "prev_day_low"
+            }
+          },
+          "b": {
+            "const": 2.0
+          }
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 1.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Floor-pivot first-retracement <mastering_the_trade_proven_techniques_for_profiting_from_intraday.txt> p.185-194"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "mastering_the_trade_proven_techniques_for_profiting_from_intraday",
+  "notes": "Prior session close unavailable; prior-day H/L midpoint is the book's own traded level. Session 13-20 UTC ~ US hours."
+}

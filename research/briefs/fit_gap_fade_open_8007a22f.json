@@ -1,0 +1,52 @@
+{
+  "name": "fit_gap_fade_open",
+  "title": "Overnight gap fade",
+  "archetype": "generated_dsl",
+  "premise": "Commodity overnight gaps mean-revert; fade a gap beyond the prior day's extreme.",
+  "edge_hypothesis": "Commodity overnight gaps mean-revert; fade a gap beyond the prior day's extreme.",
+  "regime": "building reliable trading systems tradab",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "lt",
+    "a": {
+      "src": "open"
+    },
+    "b": {
+      "op": "prev_day_low"
+    }
+  },
+  "entry_short": {
+    "op": "gt",
+    "a": {
+      "src": "open"
+    },
+    "b": {
+      "op": "prev_day_high"
+    }
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 1.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Overnight gap fade <building_reliable_trading_systems_tradable_strategies_that_perform.txt> p.142-144"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "building_reliable_trading_systems_tradable_strategies_that_perform",
+  "notes": "Book exits next open (time exit not expressible); gold gaps are mainly weekend boundaries."
+}

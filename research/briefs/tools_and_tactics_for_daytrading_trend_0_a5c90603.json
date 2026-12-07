@@ -1,0 +1,94 @@
+{
+  "name": "Tools and tactics for Daytrading trend 0",
+  "title": "Tools and tactics for Daytrading \u2014 trend",
+  "archetype": "generated_dsl",
+  "premise": "Trade with the dominant trend using moving-average structure.",
+  "edge_hypothesis": "Passages on 'trend' describe a repeatable behaviour; the rule template tests it on XAUUSD.",
+  "regime": "trend",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 40
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 200
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 40
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 200
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 6.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Tools and tactics for Daytrading <Tools_and_tactics_for_Daytrading.pdf> ch.Chapter 19 Conclusion 355 p.270",
+    "Tools and tactics for Daytrading <Tools_and_tactics_for_Daytrading.pdf> ch.Chapter 19 Conclusion 355 p.216",
+    "Tools and tactics for Daytrading <Tools_and_tactics_for_Daytrading.pdf> ch.Chapter 19 Conclusion 355 p.273"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0,
+      1,
+      2
+    ],
+    "entry_short": [
+      0,
+      1,
+      2
+    ]
+  },
+  "derived": true,
+  "source_book": "Tools_and_tactics_for_Daytrading.pdf",
+  "notes": "auto variant {'n_dc': 12, 'n_fast': 40, 'n_slow': 200, 'rsi_n': 3, 'lo': 10.0, 'hi': 90.0, 'vol_mult': 1.25, 'sl_value': 2.0, 'rr': 6.0}"
+}

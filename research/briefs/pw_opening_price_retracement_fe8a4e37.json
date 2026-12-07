@@ -1,0 +1,104 @@
+{
+  "name": "pw_opening_price_retracement",
+  "title": "Opening-price pullback continuation",
+  "archetype": "generated_dsl",
+  "premise": "30-60 minutes in, price holding above (below) the session anchor and printing a reversal candle continues away from the open.",
+  "edge_hypothesis": "30-60 minutes in, price holding above (below) the session anchor and printing a reversal candle continues away from the open.",
+  "regime": "trade what you see how to profit from pa",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "session",
+        "start": 1,
+        "end": 12
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "vwap"
+        }
+      },
+      {
+        "op": "or",
+        "args": [
+          {
+            "op": "candle",
+            "pattern": "pin",
+            "dir": 1
+          },
+          {
+            "op": "candle",
+            "pattern": "engulfing",
+            "dir": 1
+          }
+        ]
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "session",
+        "start": 1,
+        "end": 12
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "vwap"
+        }
+      },
+      {
+        "op": "or",
+        "args": [
+          {
+            "op": "candle",
+            "pattern": "pin",
+            "dir": -1
+          },
+          {
+            "op": "candle",
+            "pattern": "engulfing",
+            "dir": -1
+          }
+        ]
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.5,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Opening-price pullback continuation <trade_what_you_see_how_to_profit_from_pattern_recognition_by_larry.txt> p.112-116"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "trade_what_you_see_how_to_profit_from_pattern_recognition_by_larry",
+  "notes": "Day-open price not a primitive; session VWAP (reset 00:00 UTC) is the declared anchor proxy."
+}

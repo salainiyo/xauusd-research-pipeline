@@ -1,0 +1,80 @@
+{
+  "name": "5_6228802820972216862 fvg 0",
+  "title": "5_6228802820972216862 \u2014 fvg",
+  "archetype": "generated_dsl",
+  "premise": "Breakout aligned with an unmitigated fair-value gap / imbalance.",
+  "edge_hypothesis": "Passages on 'fvg' describe a repeatable behaviour; the rule template tests it on XAUUSD.",
+  "regime": "fvg",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_high",
+          "n": 10
+        }
+      },
+      {
+        "op": "fvg",
+        "dir": 1
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_low",
+          "n": 10
+        }
+      },
+      {
+        "op": "fvg",
+        "dir": -1
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.5,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "5_6228802820972216862 <5_6228802820972216862.pdf> ch.? p.411",
+    "5_6228802820972216862 <5_6228802820972216862.pdf> ch.? p.379",
+    "5_6228802820972216862 <5_6228802820972216862.pdf> ch.? p.421"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0,
+      1,
+      2
+    ],
+    "entry_short": [
+      0,
+      1,
+      2
+    ]
+  },
+  "derived": true,
+  "source_book": "5_6228802820972216862.pdf",
+  "notes": "auto variant {'n_dc': 10, 'n_fast': 20, 'n_slow': 200, 'rsi_n': 2, 'lo': 10.0, 'hi': 90.0, 'vol_mult': 1.2, 'sl_value': 1.5, 'rr': 2.0}"
+}

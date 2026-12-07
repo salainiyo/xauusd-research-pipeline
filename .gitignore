@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.venv/
+data/*.csv
+data/cache/
+books/
+!books/MANIFEST.yaml
+logs/
+results/runs/
+archive/
+.opencode/state/
+
+# Book corpus / media / extracted text (not for the public mirror)
+*.pdf
+*.epub
+*.mp4
+*.txt
+books_2/
+research/evidence/
+
+# Tooling caches
+.pytest_cache/
+node_modules/

@@ -1,0 +1,250 @@
+{
+  "name": "pv_3bar_orb_reversal",
+  "title": "Three-bar opening-range reversal",
+  "archetype": "generated_dsl",
+  "premise": "First three bars in a tight mini-trend, then a break the other way beyond the middle bar.",
+  "edge_hypothesis": "First three bars in a tight mini-trend, then a break the other way beyond the middle bar.",
+  "regime": "pivots patterns and intraday swing trade",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "session",
+        "start": 13,
+        "end": 15
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "low"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "low"
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "low"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 3,
+          "a": {
+            "src": "low"
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "high"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "high"
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "high"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 3,
+          "a": {
+            "src": "high"
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "high"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "low"
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "high"
+          }
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "session",
+        "start": 13,
+        "end": 15
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "high"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "high"
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "high"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 3,
+          "a": {
+            "src": "high"
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "low"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "low"
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "low"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 3,
+          "a": {
+            "src": "low"
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "low"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "high"
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "low"
+          }
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Three-bar opening-range reversal <pivots_patterns_and_intraday_swing_trades_derivatives_analysis.txt> p.33-35"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "pivots_patterns_and_intraday_swing_trades_derivatives_analysis",
+  "notes": "1-min book bars; session 13-15 UTC ~ US open (DST-dependent)."
+}

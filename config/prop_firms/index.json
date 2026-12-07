@@ -1,0 +1,118 @@
+{
+  "aquafunded": {
+    "file": "config/prop_firms/aquafunded.json",
+    "source_file": "prop-firms/aquafunded.md",
+    "source_sha256": "5d0caa52f0c2a35f2690c0e0177d615ba6e9b8e42d4d403ef45987220228f92e",
+    "as_of": "2026-12-05",
+    "account_size": 10000,
+    "programs": [
+      "1step_pro",
+      "1step_standard",
+      "2step_pro",
+      "2step_standard",
+      "instant_pro",
+      "instant_standard"
+    ],
+    "verification_tags_present": [
+      "ESTIMATE",
+      "NOT PUBLISHED",
+      "PARTIAL",
+      "RESOLVED",
+      "UNVERIFIED"
+    ]
+  },
+  "city_traders_imperium": {
+    "file": "config/prop_firms/city_traders_imperium.json",
+    "source_file": "prop-firms/city-traders-imperium.md",
+    "source_sha256": "48beffa7d3ee2863f84e9d0229c9c3738b560fc7c21c78ca9bbba40f9eee7a55",
+    "as_of": "2026-12-05",
+    "account_size": 10000,
+    "programs": [
+      "1step",
+      "2step",
+      "direct",
+      "instant"
+    ],
+    "verification_tags_present": [
+      "ESTIMATE",
+      "PARTIAL",
+      "RESOLVED",
+      "UNVERIFIED"
+    ]
+  },
+  "e8_markets": {
+    "file": "config/prop_firms/e8_markets.json",
+    "source_file": "prop-firms/e8-markets.md",
+    "source_sha256": "5a8c81b453ebbf8873202394ef9d6d2c44f40a29921eca017fe3484a420eb80b",
+    "as_of": "2026-12-05",
+    "account_size": 10000,
+    "programs": [
+      "e8_classic",
+      "e8_one",
+      "e8_pro",
+      "e8_signature",
+      "e8_zero"
+    ],
+    "verification_tags_present": [
+      "ESTIMATE",
+      "PARTIAL",
+      "RESOLVED",
+      "UNVERIFIED",
+      "VARIES"
+    ]
+  },
+  "ftmo": {
+    "file": "config/prop_firms/ftmo.json",
+    "source_file": "prop-firms/ftmo.md",
+    "source_sha256": "8d6823c19234ec157aee0674527e63cfd52676864a03c5035da56b90fcdfe737",
+    "as_of": "2026-12-05",
+    "account_size": 10000,
+    "programs": [
+      "1step",
+      "2step_standard",
+      "2step_swing",
+      "instant"
+    ],
+    "verification_tags_present": [
+      "CONFLICTING",
+      "ESTIMATE",
+      "PARTIAL",
+      "RESOLVED",
+      "UNVERIFIED"
+    ]
+  },
+  "funded_trading_plus": {
+    "file": "config/prop_firms/funded_trading_plus.json",
+    "source_file": "prop-firms/funded-trading-plus.md",
+    "source_sha256": "3a7a92b8579534f5af5a38eac337b3876a4fbec05c9d886dff8eb4bd7308b06e",
+    "as_of": "2026-12-05",
+    "account_size": 10000,
+    "programs": [
+      "1step_express",
+      "2step_classic",
+      "instant"
+    ],
+    "verification_tags_present": [
+      "ESTIMATE",
+      "RESOLVED",
+      "UNVERIFIED"
+    ]
+  },
+  "fundednext": {
+    "file": "config/prop_firms/fundednext.json",
+    "source_file": "prop-firms/fundednext.md",
+    "source_sha256": "04d518fba803113ed7bb89c85fb389476a3d3704710853b19ec8eb8edd5b56c3",
+    "as_of": "2026-12-05",
+    "account_size": 10000,
+    "programs": [
+      "stellar_instant",
+      "stellar_lite"
+    ],
+    "verification_tags_present": [
+      "CONFLICTING",
+      "RESOLVED",
+      "UNVERIFIED",
+      "VERSIONED"
+    ]
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "name": "pw_three_drives_fade",
+  "title": "Three drives to a fresh extreme, fade",
+  "archetype": "generated_dsl",
+  "premise": "Three consecutive drives into a fresh extreme mark exhaustion; a reversal candle at the third drive fades it.",
+  "edge_hypothesis": "Three consecutive drives into a fresh extreme mark exhaustion; a reversal candle at the third drive fades it.",
+  "regime": "trade what you see how to profit from pa",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_low",
+          "n": 10
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "close"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "donchian_low",
+            "n": 10
+          }
+        }
+      },
+      {
+        "op": "or",
+        "args": [
+          {
+            "op": "candle",
+            "pattern": "pin",
+            "dir": 1
+          },
+          {
+            "op": "candle",
+            "pattern": "engulfing",
+            "dir": 1
+          }
+        ]
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_high",
+          "n": 10
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "close"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "donchian_high",
+            "n": 10
+          }
+        }
+      },
+      {
+        "op": "or",
+        "args": [
+          {
+            "op": "candle",
+            "pattern": "pin",
+            "dir": -1
+          },
+          {
+            "op": "candle",
+            "pattern": "engulfing",
+            "dir": -1
+          }
+        ]
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.5,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Three drives to a fresh extreme, fade <trade_what_you_see_how_to_profit_from_pattern_recognition_by_larry.txt> p.96-102"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "trade_what_you_see_how_to_profit_from_pattern_recognition_by_larry",
+  "notes": "Drive numbering / 1.272-1.618 extensions dropped; 2-bar fresh extremes + reversal candle is the proxy."
+}

@@ -1,0 +1,94 @@
+{
+  "name": "Al Brooks - Trading Price Action Reversa mean_reversion 0",
+  "title": "Al Brooks - Trading Price Action Reversals \u2014 mean_reversion",
+  "archetype": "generated_dsl",
+  "premise": "Fade short-term extremes only in the direction of the larger trend.",
+  "edge_hypothesis": "Passages on 'mean_reversion' describe a repeatable behaviour; the rule template tests it on XAUUSD.",
+  "regime": "mean_reversion",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "op": "ind",
+          "name": "rsi",
+          "n": 2
+        },
+        "b": {
+          "const": 10.0
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 200
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "rsi",
+          "n": 2
+        },
+        "b": {
+          "const": 90.0
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 200
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Al Brooks - Trading Price Action Reversals <Al Brooks - Trading Price Action Reversals.pdf> ch.? p.57",
+    "Al Brooks - Trading Price Action Reversals <Al Brooks - Trading Price Action Reversals.pdf> ch.? p.33",
+    "Al Brooks - Trading Price Action Reversals <Al Brooks - Trading Price Action Reversals.pdf> ch.? p.51"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0,
+      1,
+      2
+    ],
+    "entry_short": [
+      0,
+      1,
+      2
+    ]
+  },
+  "derived": true,
+  "source_book": "Al Brooks - Trading Price Action Reversals.pdf",
+  "notes": "auto variant {'n_dc': 20, 'n_fast': 50, 'n_slow': 200, 'rsi_n': 2, 'lo': 10.0, 'hi': 90.0, 'vol_mult': 1.5, 'sl_value': 2.0, 'rr': 2.0}"
+}

@@ -1,0 +1,278 @@
+{
+  "name": "carter_squeeze_sneak",
+  "title": "Squeeze-wave sneak (B and C waves agree)",
+  "archetype": "generated_dsl",
+  "premise": "When a squeeze begins with the medium and long momentum waves above zero and rising, scale into longs before the fire-off.",
+  "edge_hypothesis": "When a squeeze begins with the medium and long momentum waves above zero and rising, scale into longs before the fire-off.",
+  "regime": "mastering the trade proven techniques fo",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "op": "div",
+          "a": {
+            "op": "sub",
+            "a": {
+              "op": "ind",
+              "name": "bb_upper",
+              "n": 20,
+              "k": 2.0
+            },
+            "b": {
+              "op": "ind",
+              "name": "bb_lower",
+              "n": 20,
+              "k": 2.0
+            }
+          },
+          "b": {
+            "src": "close"
+          }
+        },
+        "b": {
+          "const": 0.02
+        }
+      },
+      {
+        "op": "not",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "lt",
+            "a": {
+              "op": "div",
+              "a": {
+                "op": "sub",
+                "a": {
+                  "op": "ind",
+                  "name": "bb_upper",
+                  "n": 20,
+                  "k": 2.0
+                },
+                "b": {
+                  "op": "ind",
+                  "name": "bb_lower",
+                  "n": 20,
+                  "k": 2.0
+                }
+              },
+              "b": {
+                "src": "close"
+              }
+            },
+            "b": {
+              "const": 0.02
+            }
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "roc",
+          "n": 15
+        },
+        "b": {
+          "const": 0.0
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "roc",
+          "n": 30
+        },
+        "b": {
+          "const": 0.0
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "roc",
+          "n": 15
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "roc",
+            "n": 15
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "roc",
+          "n": 30
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "roc",
+            "n": 30
+          }
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "op": "div",
+          "a": {
+            "op": "sub",
+            "a": {
+              "op": "ind",
+              "name": "bb_upper",
+              "n": 20,
+              "k": 2.0
+            },
+            "b": {
+              "op": "ind",
+              "name": "bb_lower",
+              "n": 20,
+              "k": 2.0
+            }
+          },
+          "b": {
+            "src": "close"
+          }
+        },
+        "b": {
+          "const": 0.02
+        }
+      },
+      {
+        "op": "not",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "lt",
+            "a": {
+              "op": "div",
+              "a": {
+                "op": "sub",
+                "a": {
+                  "op": "ind",
+                  "name": "bb_upper",
+                  "n": 20,
+                  "k": 2.0
+                },
+                "b": {
+                  "op": "ind",
+                  "name": "bb_lower",
+                  "n": 20,
+                  "k": 2.0
+                }
+              },
+              "b": {
+                "src": "close"
+              }
+            },
+            "b": {
+              "const": 0.02
+            }
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "ind",
+          "name": "roc",
+          "n": 15
+        },
+        "b": {
+          "const": 0.0
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "ind",
+          "name": "roc",
+          "n": 30
+        },
+        "b": {
+          "const": 0.0
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "ind",
+          "name": "roc",
+          "n": 15
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "roc",
+            "n": 15
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "ind",
+          "name": "roc",
+          "n": 30
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "roc",
+            "n": 30
+          }
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Squeeze-wave sneak (B and C waves agree) <mastering_the_trade_proven_techniques_for_profiting_from_intraday.txt> p.285-294"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "mastering_the_trade_proven_techniques_for_profiting_from_intraday",
+  "notes": "TTM waves are proprietary; roc(15)/roc(30) sign+slope proxy (weakest mapping in the set). Scaling-in simplified to first bar."
+}

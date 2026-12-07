@@ -1,0 +1,176 @@
+{
+  "name": "wy_control_flip",
+  "title": "Wyckoff reversal-of-movement (control flip)",
+  "archetype": "generated_dsl",
+  "premise": "When the last significant bar's extreme is reclaimed by an opposite bar, control has flipped and the movement reverses.",
+  "edge_hypothesis": "When the last significant bar's extreme is reclaimed by an opposite bar, control has flipped and the movement reverses.",
+  "regime": "the wyckoff methodology in depth how to ",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "close"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "open"
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        },
+        "b": {
+          "op": "mul",
+          "a": {
+            "op": "ind",
+            "name": "atr",
+            "n": 14
+          },
+          "b": {
+            "const": 1.5
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "high"
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "src": "open"
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "close"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "open"
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        },
+        "b": {
+          "op": "mul",
+          "a": {
+            "op": "ind",
+            "name": "atr",
+            "n": 14
+          },
+          "b": {
+            "const": 1.5
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "low"
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "src": "open"
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Wyckoff reversal-of-movement (control flip) <the_wyckoff_methodology_in_depth_how_to_trade_financial_markets.txt> p.210-215"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "the_wyckoff_methodology_in_depth_how_to_trade_financial_markets",
+  "notes": "Last-significant-bar state approximated by previous bar; 1.5xATR significance declared."
+}

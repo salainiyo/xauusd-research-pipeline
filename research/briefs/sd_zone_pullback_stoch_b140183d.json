@@ -1,0 +1,112 @@
+{
+  "name": "sd_zone_pullback_stoch",
+  "title": "Zone test with washed-out momentum",
+  "archetype": "generated_dsl",
+  "premise": "In an uptrend, buy a demand-zone test only when momentum is washed out; CCI proxy via stochastic extremum.",
+  "edge_hypothesis": "In an uptrend, buy a demand-zone test only when momentum is washed out; CCI proxy via stochastic extremum.",
+  "regime": "supply and demand trading how to master ",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "sma",
+          "n": 20
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "ind",
+          "name": "stoch_k",
+          "n": 14,
+          "k": 3
+        },
+        "b": {
+          "const": 20.0
+        }
+      },
+      {
+        "op": "lte",
+        "a": {
+          "src": "low"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_low",
+          "n": 20
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "sma",
+          "n": 20
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "stoch_k",
+          "n": 14,
+          "k": 3
+        },
+        "b": {
+          "const": 80.0
+        }
+      },
+      {
+        "op": "gte",
+        "a": {
+          "src": "high"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_high",
+          "n": 20
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 3.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Zone test with washed-out momentum <supply_and_demand_trading_how_to_master_the_trading_zones_by_frank.txt> p.117-124"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "supply_and_demand_trading_how_to_master_the_trading_zones_by_frank",
+  "notes": "CCI(-100) not a primitive; stochastic 20/80 is the declared proxy; 20-day MA kept as SMA20."
+}

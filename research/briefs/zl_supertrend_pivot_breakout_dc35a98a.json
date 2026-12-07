@@ -1,0 +1,104 @@
+{
+  "name": "zl_supertrend_pivot_breakout",
+  "title": "Supertrend + prior-day breakout",
+  "archetype": "generated_dsl",
+  "premise": "Price beyond the prior day's extreme while on the trend side of the Supertrend continues intraday; Supertrend trails.",
+  "edge_hypothesis": "Price beyond the prior day's extreme while on the trend side of the Supertrend continues intraday; Supertrend trails.",
+  "regime": "51 trading strategies by zebra learn",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "prev_day_high"
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "supertrend",
+          "n": 7,
+          "mult": 3.0
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "src": "open"
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "prev_day_low"
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "supertrend",
+          "n": 7,
+          "mult": 3.0
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "src": "open"
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Supertrend + prior-day breakout <51_trading_strategies_by_zebra_learn.txt> p.90-97"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "51_trading_strategies_by_zebra_learn",
+  "notes": "R1/S1 pivot break proxied by prior-day high/low; Supertrend mult not stated (3.0 assumed)."
+}

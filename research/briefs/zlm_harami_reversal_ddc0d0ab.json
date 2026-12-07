@@ -1,0 +1,98 @@
+{
+  "name": "zlm_harami_reversal",
+  "title": "Harami (inside) reversal",
+  "archetype": "generated_dsl",
+  "premise": "A small opposite candle contained in a large candle's body shows stalling; a reversal follows.",
+  "edge_hypothesis": "A small opposite candle contained in a large candle's body shows stalling; a reversal follows.",
+  "regime": "trading mastermind become a trading expe",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "candle",
+        "pattern": "inside",
+        "dir": 1
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "close"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "open"
+          }
+        }
+      },
+      {
+        "op": "trend",
+        "dir": -1,
+        "n": 10
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "candle",
+        "pattern": "inside",
+        "dir": -1
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "close"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "open"
+          }
+        }
+      },
+      {
+        "op": "trend",
+        "dir": 1,
+        "n": 10
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Harami (inside) reversal <trading_mastermind_become_a_trading_expert_from_scratch_by_zebralearn.txt> p.79-81"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "trading_mastermind_become_a_trading_expert_from_scratch_by_zebralearn",
+  "notes": "DSL inside = range containment (book uses body containment)."
+}

@@ -1,0 +1,114 @@
+{
+  "name": "ivan_perfect_breakout_long",
+  "title": "Perfect breakout: 2% thrust to a 10-day high",
+  "archetype": "generated_dsl",
+  "premise": "After a tight consolidation in an uptrend, a >2% day to a new 10-day high on rising volume starts a momentum leg.",
+  "edge_hypothesis": "After a tight consolidation in an uptrend, a >2% day to a new 10-day high on rising volume starts a momentum leg.",
+  "regime": "the 5 secrets to highly profitable swing",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "long",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "sma",
+          "n": 5
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "sma",
+          "n": 5
+        },
+        "b": {
+          "op": "ind",
+          "name": "sma",
+          "n": 20
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_high",
+          "n": 10
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "roc",
+          "n": 1
+        },
+        "b": {
+          "const": 0.02
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "div",
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "close"
+            },
+            "b": {
+              "src": "open"
+            }
+          },
+          "b": {
+            "src": "open"
+          }
+        },
+        "b": {
+          "const": 0.02
+        }
+      },
+      {
+        "op": "volume_confirm",
+        "n": 50,
+        "mult": 1.0
+      }
+    ]
+  },
+  "entry_short": {
+    "const": 0
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Perfect breakout: 2% thrust to a 10-day high <the_5_secrets_to_highly_profitable_swing_trading_by_ivaylo_ivanov.txt> p.7-31"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "the_5_secrets_to_highly_profitable_swing_trading_by_ivaylo_ivanov",
+  "notes": "Equity screening dropped; 'previous uptrend/consolidation' qualitative; one-sided (direction gate excludes)."
+}

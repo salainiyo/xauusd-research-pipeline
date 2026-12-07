@@ -1,0 +1,192 @@
+{
+  "firm": "ftmo",
+  "as_of": "2026-12-05",
+  "account_size": 10000,
+  "profitable_day_threshold": 50,
+  "programs": {
+    "2step_swing": {
+      "fee": 89,
+      "fee_currency": "EUR",
+      "fee_verified": "UNVERIFIED",
+      "phases": [
+        {
+          "name": "P1",
+          "target": 1000,
+          "daily_dd": 500,
+          "daily_basis": "balance_0000_CEST",
+          "max_dd": 1000,
+          "max_dd_type": "static",
+          "min_trading_days": 4,
+          "consistency": null
+        },
+        {
+          "name": "P2",
+          "target": 500,
+          "daily_dd": 500,
+          "daily_basis": "balance_0000_CEST",
+          "max_dd": 1000,
+          "max_dd_type": "static",
+          "min_trading_days": 4,
+          "consistency": null
+        },
+        {
+          "name": "FUNDED",
+          "target": 0,
+          "daily_dd": 500,
+          "daily_basis": "balance_0000_CEST",
+          "max_dd": 1000,
+          "max_dd_type": "static",
+          "min_trading_days": 0,
+          "consistency": null
+        }
+      ],
+      "leverage": {
+        "fx": 30
+      },
+      "news": {
+        "eval": "allowed",
+        "funded": "allowed",
+        "window_min": 0
+      },
+      "ea": {
+        "eval": "allowed",
+        "funded": "allowed",
+        "addon": false,
+        "limits": {
+          "open_orders": 200,
+          "positions_per_day": 2000,
+          "requests_per_day": 2000,
+          "allocation_cap": 400000
+        }
+      },
+      "payout": {
+        "split": 0.8,
+        "first_day": 14,
+        "cycle": "on_request",
+        "refund": true
+      },
+      "weekend_hold": true,
+      "overnight_hold": true
+    },
+    "2step_standard": {
+      "fee": 89,
+      "fee_currency": "EUR",
+      "fee_verified": "UNVERIFIED",
+      "phases": [
+        {
+          "name": "P1",
+          "target": 1000,
+          "daily_dd": 500,
+          "daily_basis": "balance_0000_CEST",
+          "max_dd": 1000,
+          "max_dd_type": "static",
+          "min_trading_days": 4,
+          "consistency": null
+        },
+        {
+          "name": "P2",
+          "target": 500,
+          "daily_dd": 500,
+          "daily_basis": "balance_0000_CEST",
+          "max_dd": 1000,
+          "max_dd_type": "static",
+          "min_trading_days": 4,
+          "consistency": null
+        },
+        {
+          "name": "FUNDED",
+          "target": 0,
+          "daily_dd": 500,
+          "daily_basis": "balance_0000_CEST",
+          "max_dd": 1000,
+          "max_dd_type": "static",
+          "min_trading_days": 0,
+          "consistency": null
+        }
+      ],
+      "leverage": {
+        "fx": 100
+      },
+      "news": {
+        "eval": "allowed",
+        "funded": "window_ban_2min",
+        "window_min": 2
+      },
+      "weekend_hold": false,
+      "overnight_hold": false
+    },
+    "1step": {
+      "fee": 79,
+      "fee_currency": "EUR",
+      "fee_verified": "UNVERIFIED",
+      "phases": [
+        {
+          "name": "P1",
+          "target": 1000,
+          "daily_dd": 300,
+          "daily_basis": "balance_0000_CEST",
+          "daily_dd_mode": "pct_of_initial",
+          "max_dd": 1000,
+          "max_dd_type": "trail_eod_fixed_amount",
+          "trail_amount": 1000,
+          "trail_verified": "ESTIMATE",
+          "min_trading_days": 0,
+          "consistency": 0.5
+        }
+      ],
+      "leverage": {
+        "fx": 100,
+        "verified": "ESTIMATE"
+      },
+      "news": {
+        "eval": "allowed",
+        "funded": "window_ban_2min",
+        "window_min": 2
+      },
+      "weekend_hold": true,
+      "overnight_hold": true
+    },
+    "instant": {
+      "fee": 169,
+      "fee_currency": "EUR",
+      "fee_verified": "UNVERIFIED",
+      "phases": [
+        {
+          "name": "FUNDED",
+          "target": 0,
+          "daily_dd": 300,
+          "daily_basis": "balance_0000_CEST",
+          "max_dd": 1000,
+          "max_dd_type": "trail_intraday_balance_fixed_amount",
+          "trail_amount": 1000,
+          "trail_verified": "UNVERIFIED",
+          "min_trading_days": 0,
+          "consistency": 0.3
+        }
+      ],
+      "leverage": {
+        "fx": 100
+      },
+      "news": {
+        "eval": "window_ban_2min",
+        "funded": "window_ban_2min",
+        "window_min": 2
+      },
+      "payout": {
+        "split": 0.9
+      },
+      "weekend_hold": false,
+      "overnight_hold": false
+    }
+  },
+  "_source_file": "prop-firms/ftmo.md",
+  "_source_sha256": "8d6823c19234ec157aee0674527e63cfd52676864a03c5035da56b90fcdfe737",
+  "_verification_tags_present": [
+    "CONFLICTING",
+    "ESTIMATE",
+    "PARTIAL",
+    "RESOLVED",
+    "UNVERIFIED"
+  ],
+  "_programs_key": "programs"
+}

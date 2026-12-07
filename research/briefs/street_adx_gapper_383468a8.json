@@ -1,0 +1,112 @@
+{
+  "name": "street_adx_gapper",
+  "title": "ADX Gapper: counter-gap with the trend",
+  "archetype": "generated_dsl",
+  "premise": "In a strong ADX trend, an open gapped against the trend that closes back through the prior extreme is a correction to buy/sell.",
+  "edge_hypothesis": "In a strong ADX trend, an open gapped against the trend that closes back through the prior extreme is a correction to buy/sell.",
+  "regime": "street smarts high probability short ter",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "adx",
+          "n": 12
+        },
+        "b": {
+          "const": 30.0
+        }
+      },
+      {
+        "op": "trend",
+        "dir": 1,
+        "n": 28
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "open"
+        },
+        "b": {
+          "op": "prev_day_low"
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "prev_day_low"
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "adx",
+          "n": 12
+        },
+        "b": {
+          "const": 30.0
+        }
+      },
+      {
+        "op": "trend",
+        "dir": -1,
+        "n": 28
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "open"
+        },
+        "b": {
+          "op": "prev_day_high"
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "prev_day_high"
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "ADX Gapper: counter-gap with the trend <street_smarts_high_probability_short_term_trading_strategies_by.txt> p.67-70"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "street_smarts_high_probability_short_term_trading_strategies_by",
+  "notes": "+DI/-DI unavailable; trend(28) is the DI proxy. Gold gaps mainly at the UTC day boundary / weekend."
+}

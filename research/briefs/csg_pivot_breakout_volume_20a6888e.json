@@ -1,0 +1,83 @@
+{
+  "name": "csg_pivot_breakout_volume",
+  "title": "Pivot breakout with +50% volume and 5% anti-chase cap",
+  "archetype": "generated_dsl",
+  "premise": "Buy the pivot-point breakout confirmed by a >=50% volume surge, never chasing more than 5% beyond the pivot.",
+  "edge_hypothesis": "Buy the pivot-point breakout confirmed by a >=50% volume surge, never chasing more than 5% beyond the pivot.",
+  "regime": "the complete strategy guide to day tradi",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "long",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_high",
+          "n": 20
+        }
+      },
+      {
+        "op": "volume_confirm",
+        "n": 50,
+        "mult": 1.5
+      },
+      {
+        "op": "lte",
+        "a": {
+          "op": "div",
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "close"
+            },
+            "b": {
+              "op": "ind",
+              "name": "donchian_high",
+              "n": 20
+            }
+          },
+          "b": {
+            "op": "ind",
+            "name": "donchian_high",
+            "n": 20
+          }
+        },
+        "b": {
+          "const": 0.05
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "const": 0
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 3.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Pivot breakout with +50% volume and 5% anti-chase cap <the_complete_strategy_guide_to_day_trading_for_a_living_in_2019.txt> p.73"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "the_complete_strategy_guide_to_day_trading_for_a_living_in_2019",
+  "notes": "'Pivot point' is a chart-pattern base, proxied by donchian(20); long-side stock playbook (one-sided, excluded by the direction gate)."
+}

@@ -1,0 +1,80 @@
+{
+  "name": "John Burford Tramline Trading A practica fvg 0",
+  "title": "John Burford Tramline Trading A practical guide to swing tra \u2014 fvg",
+  "archetype": "generated_dsl",
+  "premise": "Breakout aligned with an unmitigated fair-value gap / imbalance.",
+  "edge_hypothesis": "Passages on 'fvg' describe a repeatable behaviour; the rule template tests it on XAUUSD.",
+  "regime": "fvg",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_high",
+          "n": 55
+        }
+      },
+      {
+        "op": "fvg",
+        "dir": 1
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_low",
+          "n": 55
+        }
+      },
+      {
+        "op": "fvg",
+        "dir": -1
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 1.5,
+  "risk_cash": 50.0,
+  "citations": [
+    "John Burford Tramline Trading A practical guide to swing trading <John_Burford_Tramline_Trading_A_practical_guide_to_swing_trading.pdf> ch.Part 3: My Trading Diary p.168",
+    "John Burford Tramline Trading A practical guide to swing trading <John_Burford_Tramline_Trading_A_practical_guide_to_swing_trading.pdf> ch.Part 2: How To Trade The Tramline Method p.132",
+    "John Burford Tramline Trading A practical guide to swing trading <John_Burford_Tramline_Trading_A_practical_guide_to_swing_trading.pdf> ch.Part 3: My Trading Diary p.199"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0,
+      1,
+      2
+    ],
+    "entry_short": [
+      0,
+      1,
+      2
+    ]
+  },
+  "derived": true,
+  "source_book": "John_Burford_Tramline_Trading_A_practical_guide_to_swing_trading.pdf",
+  "notes": "auto variant {'n_dc': 55, 'n_fast': 21, 'n_slow': 200, 'rsi_n': 2, 'lo': 5.0, 'hi': 95.0, 'vol_mult': 1.8, 'sl_value': 2.0, 'rr': 1.5}"
+}

@@ -1,0 +1,72 @@
+{
+  "name": "R Schabacker Technical Analysis and Stoc breakout 0",
+  "title": "R Schabacker Technical Analysis and Stock Market Profits Har \u2014 breakout",
+  "archetype": "generated_dsl",
+  "premise": "Range/level breakout with volume expansion and failed-breakout avoidance.",
+  "edge_hypothesis": "Passages on 'breakout' describe a repeatable behaviour; the rule template tests it on XAUUSD.",
+  "regime": "breakout",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_high",
+          "n": 15
+        }
+      },
+      {
+        "op": "volume_confirm",
+        "n": 20,
+        "mult": 1.1
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "lt",
+    "a": {
+      "src": "close"
+    },
+    "b": {
+      "op": "ind",
+      "name": "donchian_low",
+      "n": 15
+    }
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.5,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 1.5,
+  "risk_cash": 50.0,
+  "citations": [
+    "R Schabacker Technical Analysis and Stock Market Profits Harriman <R_Schabacker_Technical_Analysis_and_Stock_Market_Profits_Harriman.pdf> ch.? p.381",
+    "R Schabacker Technical Analysis and Stock Market Profits Harriman <R_Schabacker_Technical_Analysis_and_Stock_Market_Profits_Harriman.pdf> ch.? p.386",
+    "R Schabacker Technical Analysis and Stock Market Profits Harriman <R_Schabacker_Technical_Analysis_and_Stock_Market_Profits_Harriman.pdf> ch.? p.210"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0,
+      1,
+      2
+    ],
+    "entry_short": [
+      0,
+      1,
+      2
+    ]
+  },
+  "derived": true,
+  "source_book": "R_Schabacker_Technical_Analysis_and_Stock_Market_Profits_Harriman.pdf",
+  "notes": "auto variant {'n_dc': 15, 'n_fast': 30, 'n_slow': 250, 'rsi_n': 4, 'lo': 20.0, 'hi': 80.0, 'vol_mult': 1.1, 'sl_value': 1.5, 'rr': 1.5}"
+}

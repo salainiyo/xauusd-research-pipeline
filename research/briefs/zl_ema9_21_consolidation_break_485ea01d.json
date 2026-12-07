@@ -1,0 +1,172 @@
+{
+  "name": "zl_ema9_21_consolidation_break",
+  "title": "9/21 EMA cross out of consolidation",
+  "archetype": "generated_dsl",
+  "premise": "An EMA 9/21 cross that emerges from a tight range is followed by a directional range break.",
+  "edge_hypothesis": "An EMA 9/21 cross that emerges from a tight range is followed by a directional range break.",
+  "regime": "51 trading strategies by zebra learn",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "cross_above",
+        "a": {
+          "op": "ind",
+          "name": "ema",
+          "n": 9
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 21
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "div",
+          "a": {
+            "op": "sub",
+            "a": {
+              "op": "ind",
+              "name": "bb_upper",
+              "n": 20,
+              "k": 2.0
+            },
+            "b": {
+              "op": "ind",
+              "name": "bb_lower",
+              "n": 20,
+              "k": 2.0
+            }
+          },
+          "b": {
+            "src": "close"
+          }
+        },
+        "b": {
+          "const": 0.03
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "donchian_high",
+            "n": 20
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "src": "open"
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "cross_below",
+        "a": {
+          "op": "ind",
+          "name": "ema",
+          "n": 9
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 21
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "div",
+          "a": {
+            "op": "sub",
+            "a": {
+              "op": "ind",
+              "name": "bb_upper",
+              "n": 20,
+              "k": 2.0
+            },
+            "b": {
+              "op": "ind",
+              "name": "bb_lower",
+              "n": 20,
+              "k": 2.0
+            }
+          },
+          "b": {
+            "src": "close"
+          }
+        },
+        "b": {
+          "const": 0.03
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "donchian_low",
+            "n": 20
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "src": "open"
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.5,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "9/21 EMA cross out of consolidation <51_trading_strategies_by_zebra_learn.txt> p.384-390"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "51_trading_strategies_by_zebra_learn",
+  "notes": "'Consolidation' quantified as BB width < 3% of close."
+}

@@ -1,0 +1,140 @@
+{
+  "name": "sd_starting_gap_reversal",
+  "title": "Starting gap counter-trend reversal",
+  "archetype": "generated_dsl",
+  "premise": "A gap against the prevailing trend signals a new imbalance; return into the pre-gap candle's zone that holds is the reversal entry.",
+  "edge_hypothesis": "A gap against the prevailing trend signals a new imbalance; return into the pre-gap candle's zone that holds is the reversal entry.",
+  "regime": "supply and demand trading how to master ",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "open"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "close"
+          }
+        }
+      },
+      {
+        "op": "trend",
+        "dir": -1,
+        "n": 50
+      },
+      {
+        "op": "lte",
+        "a": {
+          "src": "low"
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "low"
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "open"
+          }
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "open"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "close"
+          }
+        }
+      },
+      {
+        "op": "trend",
+        "dir": 1,
+        "n": 50
+      },
+      {
+        "op": "gte",
+        "a": {
+          "src": "high"
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "high"
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "open"
+          }
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.5,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 3.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Starting gap counter-trend reversal <supply_and_demand_trading_how_to_master_the_trading_zones_by_frank.txt> p.109-115"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "supply_and_demand_trading_how_to_master_the_trading_zones_by_frank",
+  "notes": "Pre-gap candle zone approximated by its high/low; gold gaps are mostly weekend boundaries."
+}

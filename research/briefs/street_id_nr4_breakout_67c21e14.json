@@ -1,0 +1,312 @@
+{
+  "name": "street_id_nr4_breakout",
+  "title": "ID/NR4 volatility-expansion breakout",
+  "archetype": "generated_dsl",
+  "premise": "An inside day that is also the narrowest range of the last four days precedes a trend day; bracket the break of its range.",
+  "edge_hypothesis": "An inside day that is also the narrowest range of the last four days precedes a trend day; bracket the break of its range.",
+  "regime": "street smarts high probability short ter",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "high"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "high"
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "low"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "low"
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 3,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 4,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "high"
+          }
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "high"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "high"
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "low"
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "src": "low"
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 3,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 4,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "low"
+          }
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 3.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "ID/NR4 volatility-expansion breakout <street_smarts_high_probability_short_term_trading_strategies_by.txt> p.113-119"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "street_smarts_high_probability_short_term_trading_strategies_by",
+  "notes": "Daily-bar construction; on H1 lag(1)=prior hour. Brackets use prior-bar high/low as the NR4 bar extreme proxy."
+}

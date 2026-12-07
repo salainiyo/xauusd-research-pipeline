@@ -1,0 +1,90 @@
+{
+  "name": "psar_ma_cross_reversal",
+  "title": "Parabolic SAR flip + 20/40 EMA cross reversal",
+  "archetype": "generated_dsl",
+  "premise": "A Parabolic SAR dot flips to the other side of price while the 20 and 40 period MAs cross in the same direction; enter next candle.",
+  "edge_hypothesis": "A Parabolic SAR dot flips to the other side of price while the 20 and 40 period MAs cross in the same direction; enter next candle.",
+  "regime": "report parabolic sar trading strategy",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "op": "ind",
+          "name": "psar"
+        },
+        "b": {
+          "src": "close"
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "ema",
+          "n": 20
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 40
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "psar"
+        },
+        "b": {
+          "src": "close"
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "ind",
+          "name": "ema",
+          "n": 20
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 40
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "fixed",
+  "sl_value": 4.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Parabolic SAR flip + 20/40 EMA cross reversal <report_parabolic_sar_trading_strategy.txt> p.5-10"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "report_parabolic_sar_trading_strategy",
+  "notes": "Book: stop 30-50 pips (~$3-5/oz); exit on opposite MA cross. State-based (both conditions hold) rather than cross-detected."
+}

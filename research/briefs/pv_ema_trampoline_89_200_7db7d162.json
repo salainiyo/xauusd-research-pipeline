@@ -1,0 +1,164 @@
+{
+  "name": "pv_ema_trampoline_89_200",
+  "title": "89/200 EMA trampoline (no-cross pullback)",
+  "archetype": "generated_dsl",
+  "premise": "On a trend day, a spike through the 200-EMA that closes back on the trend side resumes, provided the 89/200 have not crossed.",
+  "edge_hypothesis": "On a trend day, a spike through the 200-EMA that closes back on the trend side resumes, provided the 89/200 have not crossed.",
+  "regime": "pivots patterns and intraday swing trade",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "ema",
+          "n": 89
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 200
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "div",
+          "a": {
+            "op": "sub",
+            "a": {
+              "op": "ind",
+              "name": "ema",
+              "n": 89
+            },
+            "b": {
+              "op": "ind",
+              "name": "ema",
+              "n": 200
+            }
+          },
+          "b": {
+            "src": "close"
+          }
+        },
+        "b": {
+          "const": 0.01
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "low"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 200
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 200
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "op": "ind",
+          "name": "ema",
+          "n": 89
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 200
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "div",
+          "a": {
+            "op": "sub",
+            "a": {
+              "op": "ind",
+              "name": "ema",
+              "n": 200
+            },
+            "b": {
+              "op": "ind",
+              "name": "ema",
+              "n": 89
+            }
+          },
+          "b": {
+            "src": "close"
+          }
+        },
+        "b": {
+          "const": 0.01
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "high"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 200
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 200
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "89/200 EMA trampoline (no-cross pullback) <pivots_patterns_and_intraday_swing_trades_derivatives_analysis.txt> p.112-168"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "pivots_patterns_and_intraday_swing_trades_derivatives_analysis",
+  "notes": "Pinch width 1% of close is a declared constant; 1-min book bars."
+}

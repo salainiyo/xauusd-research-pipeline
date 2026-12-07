@@ -1,0 +1,108 @@
+{
+  "name": "pv_stoch_split_reversal",
+  "title": "Stochastic split momentum reversal",
+  "archetype": "generated_dsl",
+  "premise": "A stochastic hook back up after a deep oversold trip while %K recrosses %D signals the extreme will hold.",
+  "edge_hypothesis": "A stochastic hook back up after a deep oversold trip while %K recrosses %D signals the extreme will hold.",
+  "regime": "pivots patterns and intraday swing trade",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "cross_above",
+        "a": {
+          "op": "ind",
+          "name": "stoch_k",
+          "n": 14,
+          "k": 3
+        },
+        "b": {
+          "op": "ind",
+          "name": "stoch_d",
+          "n": 14,
+          "k": 3,
+          "d": 7
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "stoch_k",
+            "n": 14,
+            "k": 3
+          }
+        },
+        "b": {
+          "const": 20.0
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "cross_below",
+        "a": {
+          "op": "ind",
+          "name": "stoch_k",
+          "n": 14,
+          "k": 3
+        },
+        "b": {
+          "op": "ind",
+          "name": "stoch_d",
+          "n": 14,
+          "k": 3,
+          "d": 7
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "stoch_k",
+            "n": 14,
+            "k": 3
+          }
+        },
+        "b": {
+          "const": 80.0
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Stochastic split momentum reversal <pivots_patterns_and_intraday_swing_trades_derivatives_analysis.txt> p.136-140"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "pivots_patterns_and_intraday_swing_trades_derivatives_analysis",
+  "notes": "Two-timeframe split construction dropped; single-frame K14/D7 hook."
+}

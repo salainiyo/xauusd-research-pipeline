@@ -1,0 +1,60 @@
+{
+  "name": "csg_golden_cross_50_200",
+  "title": "50/200 MA golden cross",
+  "archetype": "generated_dsl",
+  "premise": "Automated-system example: enter long when the 50-period MA crosses above the 200-period MA.",
+  "edge_hypothesis": "Automated-system example: enter long when the 50-period MA crosses above the 200-period MA.",
+  "regime": "the complete strategy guide to day tradi",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "cross_above",
+    "a": {
+      "op": "ind",
+      "name": "sma",
+      "n": 50
+    },
+    "b": {
+      "op": "ind",
+      "name": "sma",
+      "n": 200
+    }
+  },
+  "entry_short": {
+    "op": "cross_below",
+    "a": {
+      "op": "ind",
+      "name": "sma",
+      "n": 50
+    },
+    "b": {
+      "op": "ind",
+      "name": "sma",
+      "n": 200
+    }
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 3.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 3.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "50/200 MA golden cross <the_complete_strategy_guide_to_day_trading_for_a_living_in_2019.txt> p.99"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "the_complete_strategy_guide_to_day_trading_for_a_living_in_2019",
+  "notes": "Book illustrates on 5-minute charts; periods applied on the trading timeframe (H1 50/200 = fast)."
+}

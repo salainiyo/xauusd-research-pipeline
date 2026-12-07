@@ -1,0 +1,326 @@
+{
+  "name": "scal_macd_stoch_pullback",
+  "title": "MACD histogram dip + stochastic reset",
+  "archetype": "generated_dsl",
+  "premise": "In a trend the MACD histogram dips toward zero for ~one bar and turns while stochastic resets to the opposite extreme.",
+  "edge_hypothesis": "In a trend the MACD histogram dips toward zero for ~one bar and turns while stochastic resets to the opposite extreme.",
+  "regime": "scalping trading top 5 strategies making",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "op": "sub",
+          "a": {
+            "op": "ind",
+            "name": "macd",
+            "fast": 12,
+            "slow": 26,
+            "signal": 9
+          },
+          "b": {
+            "op": "ind",
+            "name": "macd_signal",
+            "fast": 12,
+            "slow": 26,
+            "signal": 9
+          }
+        },
+        "b": {
+          "const": 0.0
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "sub",
+          "a": {
+            "op": "ind",
+            "name": "macd",
+            "fast": 12,
+            "slow": 26,
+            "signal": 9
+          },
+          "b": {
+            "op": "ind",
+            "name": "macd_signal",
+            "fast": 12,
+            "slow": 26,
+            "signal": 9
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "sub",
+            "a": {
+              "op": "ind",
+              "name": "macd",
+              "fast": 12,
+              "slow": 26,
+              "signal": 9
+            },
+            "b": {
+              "op": "ind",
+              "name": "macd_signal",
+              "fast": 12,
+              "slow": 26,
+              "signal": 9
+            }
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "sub",
+            "a": {
+              "op": "ind",
+              "name": "macd",
+              "fast": 12,
+              "slow": 26,
+              "signal": 9
+            },
+            "b": {
+              "op": "ind",
+              "name": "macd_signal",
+              "fast": 12,
+              "slow": 26,
+              "signal": 9
+            }
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "op": "sub",
+            "a": {
+              "op": "ind",
+              "name": "macd",
+              "fast": 12,
+              "slow": 26,
+              "signal": 9
+            },
+            "b": {
+              "op": "ind",
+              "name": "macd_signal",
+              "fast": 12,
+              "slow": 26,
+              "signal": 9
+            }
+          }
+        }
+      },
+      {
+        "op": "cross_above",
+        "a": {
+          "op": "ind",
+          "name": "stoch_k",
+          "n": 14,
+          "k": 3
+        },
+        "b": {
+          "op": "ind",
+          "name": "stoch_d",
+          "n": 14,
+          "k": 3,
+          "d": 3
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "stoch_k",
+            "n": 14,
+            "k": 3
+          }
+        },
+        "b": {
+          "const": 25.0
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "op": "sub",
+          "a": {
+            "op": "ind",
+            "name": "macd",
+            "fast": 12,
+            "slow": 26,
+            "signal": 9
+          },
+          "b": {
+            "op": "ind",
+            "name": "macd_signal",
+            "fast": 12,
+            "slow": 26,
+            "signal": 9
+          }
+        },
+        "b": {
+          "const": 0.0
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "sub",
+          "a": {
+            "op": "ind",
+            "name": "macd",
+            "fast": 12,
+            "slow": 26,
+            "signal": 9
+          },
+          "b": {
+            "op": "ind",
+            "name": "macd_signal",
+            "fast": 12,
+            "slow": 26,
+            "signal": 9
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "sub",
+            "a": {
+              "op": "ind",
+              "name": "macd",
+              "fast": 12,
+              "slow": 26,
+              "signal": 9
+            },
+            "b": {
+              "op": "ind",
+              "name": "macd_signal",
+              "fast": 12,
+              "slow": 26,
+              "signal": 9
+            }
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "sub",
+            "a": {
+              "op": "ind",
+              "name": "macd",
+              "fast": 12,
+              "slow": 26,
+              "signal": 9
+            },
+            "b": {
+              "op": "ind",
+              "name": "macd_signal",
+              "fast": 12,
+              "slow": 26,
+              "signal": 9
+            }
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "op": "sub",
+            "a": {
+              "op": "ind",
+              "name": "macd",
+              "fast": 12,
+              "slow": 26,
+              "signal": 9
+            },
+            "b": {
+              "op": "ind",
+              "name": "macd_signal",
+              "fast": 12,
+              "slow": 26,
+              "signal": 9
+            }
+          }
+        }
+      },
+      {
+        "op": "cross_below",
+        "a": {
+          "op": "ind",
+          "name": "stoch_k",
+          "n": 14,
+          "k": 3
+        },
+        "b": {
+          "op": "ind",
+          "name": "stoch_d",
+          "n": 14,
+          "k": 3,
+          "d": 3
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "stoch_k",
+            "n": 14,
+            "k": 3
+          }
+        },
+        "b": {
+          "const": 75.0
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "MACD histogram dip + stochastic reset <scalping_trading_top_5_strategies_making_money_with_the_ultimate.txt> p.26-30"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "scalping_trading_top_5_strategies_making_money_with_the_ultimate",
+  "notes": "MACD 12/26/9 and stochastic 14/3,3 assumed (book charts)."
+}

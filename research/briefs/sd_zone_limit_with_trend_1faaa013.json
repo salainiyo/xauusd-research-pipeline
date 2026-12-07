@@ -1,0 +1,86 @@
+{
+  "name": "sd_zone_limit_with_trend",
+  "title": "With-trend limit at demand/supply zone",
+  "archetype": "generated_dsl",
+  "premise": "In a trend, a pin bar at a fresh zone (proximal line) is a passive zone entry with a tight distal stop.",
+  "edge_hypothesis": "In a trend, a pin bar at a fresh zone (proximal line) is a passive zone entry with a tight distal stop.",
+  "regime": "supply and demand trading how to master ",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "trend",
+        "dir": 1,
+        "n": 50
+      },
+      {
+        "op": "lte",
+        "a": {
+          "src": "low"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_low",
+          "n": 20
+        }
+      },
+      {
+        "op": "candle",
+        "pattern": "pin",
+        "dir": 1
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "trend",
+        "dir": -1,
+        "n": 50
+      },
+      {
+        "op": "gte",
+        "a": {
+          "src": "high"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_high",
+          "n": 20
+        }
+      },
+      {
+        "op": "candle",
+        "pattern": "pin",
+        "dir": -1
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 3.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "With-trend limit at demand/supply zone <supply_and_demand_trading_how_to_master_the_trading_zones_by_frank.txt> p.44-77"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "supply_and_demand_trading_how_to_master_the_trading_zones_by_frank",
+  "notes": "Limit-at-zone mechanics approximated by next-open fill on the zone-touch bar."
+}

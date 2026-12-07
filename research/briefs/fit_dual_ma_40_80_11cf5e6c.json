@@ -1,0 +1,60 @@
+{
+  "name": "fit_dual_ma_40_80",
+  "title": "40/80 dual-MA crossover",
+  "archetype": "generated_dsl",
+  "premise": "A 40/80 MA pair confirmed the trend best on commodities; cross is the entry.",
+  "edge_hypothesis": "A 40/80 MA pair confirmed the trend best on commodities; cross is the entry.",
+  "regime": "building reliable trading systems tradab",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "cross_above",
+    "a": {
+      "op": "ind",
+      "name": "sma",
+      "n": 40
+    },
+    "b": {
+      "op": "ind",
+      "name": "sma",
+      "n": 80
+    }
+  },
+  "entry_short": {
+    "op": "cross_below",
+    "a": {
+      "op": "ind",
+      "name": "sma",
+      "n": 40
+    },
+    "b": {
+      "op": "ind",
+      "name": "sma",
+      "n": 80
+    }
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "40/80 dual-MA crossover <building_reliable_trading_systems_tradable_strategies_that_perform.txt> p.54-55"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "building_reliable_trading_systems_tradable_strategies_that_perform",
+  "notes": "MA type not stated (SMA assumed)."
+}

@@ -1,0 +1,140 @@
+{
+  "name": "sd_curve_bias_thirds",
+  "title": "Curve-position directional bias (thirds)",
+  "archetype": "generated_dsl",
+  "premise": "Price in the low/high third of its range only allows buys/sells; enter on a reversal candle in that third.",
+  "edge_hypothesis": "Price in the low/high third of its range only allows buys/sells; enter on a reversal candle in that third.",
+  "regime": "supply and demand trading how to master ",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "op": "sub",
+          "a": {
+            "src": "close"
+          },
+          "b": {
+            "op": "ind",
+            "name": "donchian_low",
+            "n": 40
+          }
+        },
+        "b": {
+          "op": "mul",
+          "a": {
+            "const": 0.333
+          },
+          "b": {
+            "op": "sub",
+            "a": {
+              "op": "ind",
+              "name": "donchian_high",
+              "n": 40
+            },
+            "b": {
+              "op": "ind",
+              "name": "donchian_low",
+              "n": 40
+            }
+          }
+        }
+      },
+      {
+        "op": "or",
+        "args": [
+          {
+            "op": "candle",
+            "pattern": "pin",
+            "dir": 1
+          },
+          {
+            "op": "candle",
+            "pattern": "engulfing",
+            "dir": 1
+          }
+        ]
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "op": "sub",
+          "a": {
+            "src": "close"
+          },
+          "b": {
+            "op": "ind",
+            "name": "donchian_low",
+            "n": 40
+          }
+        },
+        "b": {
+          "op": "mul",
+          "a": {
+            "const": 0.667
+          },
+          "b": {
+            "op": "sub",
+            "a": {
+              "op": "ind",
+              "name": "donchian_high",
+              "n": 40
+            },
+            "b": {
+              "op": "ind",
+              "name": "donchian_low",
+              "n": 40
+            }
+          }
+        }
+      },
+      {
+        "op": "or",
+        "args": [
+          {
+            "op": "candle",
+            "pattern": "pin",
+            "dir": -1
+          },
+          {
+            "op": "candle",
+            "pattern": "engulfing",
+            "dir": -1
+          }
+        ]
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.5,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 3.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Curve-position directional bias (thirds) <supply_and_demand_trading_how_to_master_the_trading_zones_by_frank.txt> p.129-141"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "supply_and_demand_trading_how_to_master_the_trading_zones_by_frank",
+  "notes": "Single-timeframe donchian(40) band replaces HTF zone nesting."
+}

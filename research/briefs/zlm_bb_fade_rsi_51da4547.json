@@ -1,0 +1,90 @@
+{
+  "name": "zlm_bb_fade_rsi",
+  "title": "Bollinger band fade with RSI confirmation",
+  "archetype": "generated_dsl",
+  "premise": "Price closing outside a Bollinger band reverts to the mean; RSI oversold/overbought confirms the fade.",
+  "edge_hypothesis": "Price closing outside a Bollinger band reverts to the mean; RSI oversold/overbought confirms the fade.",
+  "regime": "trading mastermind become a trading expe",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "bb_lower",
+          "n": 20,
+          "k": 2.0
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "ind",
+          "name": "rsi",
+          "n": 14
+        },
+        "b": {
+          "const": 30.0
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "bb_upper",
+          "n": 20,
+          "k": 2.0
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "rsi",
+          "n": 14
+        },
+        "b": {
+          "const": 70.0
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.5,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Bollinger band fade with RSI confirmation <trading_mastermind_become_a_trading_expert_from_scratch_by_zebralearn.txt> p.170-184"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "trading_mastermind_become_a_trading_expert_from_scratch_by_zebralearn",
+  "notes": "Band parameters 20/2.0 assumed (book never fixes them)."
+}

@@ -1,0 +1,148 @@
+{
+  "name": "carter_rtm_atr_meanrev",
+  "title": "RTM mean-reversion to 13/21 EMA zone",
+  "archetype": "generated_dsl",
+  "premise": "Price reverts to the 13/21 EMA mean in the direction of the band slope; enter the pullback to the mean.",
+  "edge_hypothesis": "Price reverts to the 13/21 EMA mean in the direction of the band slope; enter the pullback to the mean.",
+  "regime": "mastering the trade proven techniques fo",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "ema",
+          "n": 13
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 21
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "ema",
+          "n": 13
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "ema",
+            "n": 13
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "low"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 13
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 21
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "op": "ind",
+          "name": "ema",
+          "n": 13
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 21
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "ind",
+          "name": "ema",
+          "n": 13
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "ema",
+            "n": 13
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "high"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 13
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 21
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 1.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "RTM mean-reversion to 13/21 EMA zone <mastering_the_trade_proven_techniques_for_profiting_from_intraday.txt> p.235-238"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "mastering_the_trade_proven_techniques_for_profiting_from_intraday",
+  "notes": "Author takes ~1 ATR of movement (tight target)."
+}

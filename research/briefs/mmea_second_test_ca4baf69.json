@@ -1,0 +1,124 @@
+{
+  "name": "mmea_second_test",
+  "title": "Measured-move second-test fade",
+  "archetype": "generated_dsl",
+  "premise": "Fade the first test, go with the second: a return to the prior test extreme front-run with a tight stop.",
+  "edge_hypothesis": "Fade the first test, go with the second: a return to the prior test extreme front-run with a tight stop.",
+  "regime": "trading the measured move a path to trad",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lte",
+        "a": {
+          "src": "low"
+        },
+        "b": {
+          "op": "add",
+          "a": {
+            "op": "lag",
+            "n": 1,
+            "a": {
+              "src": "low"
+            }
+          },
+          "b": {
+            "op": "mul",
+            "a": {
+              "op": "ind",
+              "name": "atr",
+              "n": 14
+            },
+            "b": {
+              "const": 0.25
+            }
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "low"
+          }
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gte",
+        "a": {
+          "src": "high"
+        },
+        "b": {
+          "op": "sub",
+          "a": {
+            "op": "lag",
+            "n": 1,
+            "a": {
+              "src": "high"
+            }
+          },
+          "b": {
+            "op": "mul",
+            "a": {
+              "op": "ind",
+              "name": "atr",
+              "n": 14
+            },
+            "b": {
+              "const": 0.25
+            }
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "high"
+          }
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "fixed",
+  "sl_value": 0.4,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Measured-move second-test fade <trading_the_measured_move_a_path_to_trading_success_in_a_world_of.txt> p.115-121"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "trading_the_measured_move_a_path_to_trading_success_in_a_world_of",
+  "notes": "First-test memory needs state; 1-bar test extreme + tight stop proxy (book front-runs 4 ticks ~$0.40/oz)."
+}

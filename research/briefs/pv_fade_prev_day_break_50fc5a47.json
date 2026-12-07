@@ -1,0 +1,52 @@
+{
+  "name": "pv_fade_prev_day_break",
+  "title": "Fade the initial prior-day extreme break",
+  "archetype": "generated_dsl",
+  "premise": "Stops cluster beyond yesterday's extreme; the initial break that reclaims the level fades the stopped-out crowd.",
+  "edge_hypothesis": "Stops cluster beyond yesterday's extreme; the initial break that reclaims the level fades the stopped-out crowd.",
+  "regime": "pivots patterns and intraday swing trade",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "cross_above",
+    "a": {
+      "src": "close"
+    },
+    "b": {
+      "op": "prev_day_low"
+    }
+  },
+  "entry_short": {
+    "op": "cross_below",
+    "a": {
+      "src": "close"
+    },
+    "b": {
+      "op": "prev_day_high"
+    }
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Fade the initial prior-day extreme break <pivots_patterns_and_intraday_swing_trades_derivatives_analysis.txt> p.52-54"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "pivots_patterns_and_intraday_swing_trades_derivatives_analysis",
+  "notes": "Reclaim-after-break encoding; floor-pivot numbers not expressible."
+}

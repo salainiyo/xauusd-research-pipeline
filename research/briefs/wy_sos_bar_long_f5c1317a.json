@@ -1,0 +1,102 @@
+{
+  "name": "wy_sos_bar_long",
+  "title": "Wyckoff sign-of-strength bar",
+  "archetype": "generated_dsl",
+  "premise": "A wide-range, high-volume bar closing at its highs and above prior resistance evidences institutional buying.",
+  "edge_hypothesis": "A wide-range, high-volume bar closing at its highs and above prior resistance evidences institutional buying.",
+  "regime": "the wyckoff methodology in depth how to ",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "long",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "op": "sub",
+          "a": {
+            "src": "high"
+          },
+          "b": {
+            "src": "low"
+          }
+        },
+        "b": {
+          "op": "mul",
+          "a": {
+            "op": "ind",
+            "name": "atr",
+            "n": 14
+          },
+          "b": {
+            "const": 1.5
+          }
+        }
+      },
+      {
+        "op": "volume_confirm",
+        "n": 20,
+        "mult": 1.5
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "div",
+          "a": {
+            "op": "add",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          },
+          "b": {
+            "const": 2.0
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_high",
+          "n": 20
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "const": 0
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Wyckoff sign-of-strength bar <the_wyckoff_methodology_in_depth_how_to_trade_financial_markets.txt> p.162-209"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "the_wyckoff_methodology_in_depth_how_to_trade_financial_markets",
+  "notes": "Quantified per book's suggestion: 1.5xATR range, 1.5x volume, close above N-bar high."
+}

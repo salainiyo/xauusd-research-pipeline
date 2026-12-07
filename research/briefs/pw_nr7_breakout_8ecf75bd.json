@@ -1,0 +1,410 @@
+{
+  "name": "pw_nr7_breakout",
+  "title": "NR7 breakout",
+  "archetype": "generated_dsl",
+  "premise": "The narrowest range of the last seven bars precedes expansion; break of the prior day's extreme runs.",
+  "edge_hypothesis": "The narrowest range of the last seven bars precedes expansion; break of the prior day's extreme runs.",
+  "regime": "trade what you see how to profit from pa",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 3,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 4,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 5,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 6,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 7,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "prev_day_high"
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 2,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 3,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 4,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 5,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 6,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        },
+        "b": {
+          "op": "lag",
+          "n": 7,
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "prev_day_low"
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 3.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "NR7 breakout <trade_what_you_see_how_to_profit_from_pattern_recognition_by_larry.txt> p.146"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "trade_what_you_see_how_to_profit_from_pattern_recognition_by_larry",
+  "notes": "NR7 fully expressible; exit inherited from trend-day chapter."
+}

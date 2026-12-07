@@ -1,0 +1,68 @@
+{
+  "name": "zlm_macd_signal_cross",
+  "title": "MACD signal-line cross",
+  "archetype": "generated_dsl",
+  "premise": "The MACD line crossing its 9-period signal line generates buy/sell signals.",
+  "edge_hypothesis": "The MACD line crossing its 9-period signal line generates buy/sell signals.",
+  "regime": "trading mastermind become a trading expe",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "cross_above",
+    "a": {
+      "op": "ind",
+      "name": "macd",
+      "fast": 12,
+      "slow": 26,
+      "signal": 9
+    },
+    "b": {
+      "op": "ind",
+      "name": "macd_signal",
+      "fast": 12,
+      "slow": 26,
+      "signal": 9
+    }
+  },
+  "entry_short": {
+    "op": "cross_below",
+    "a": {
+      "op": "ind",
+      "name": "macd",
+      "fast": 12,
+      "slow": 26,
+      "signal": 9
+    },
+    "b": {
+      "op": "ind",
+      "name": "macd_signal",
+      "fast": 12,
+      "slow": 26,
+      "signal": 9
+    }
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "MACD signal-line cross <trading_mastermind_become_a_trading_expert_from_scratch_by_zebralearn.txt> p.204-208"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "trading_mastermind_become_a_trading_expert_from_scratch_by_zebralearn",
+  "notes": "12/26/9 literal; book notes many false crosses (pair with a gate)."
+}

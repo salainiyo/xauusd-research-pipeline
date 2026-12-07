@@ -1,0 +1,86 @@
+{
+  "name": "5_6228802820972216862 prev_day_breakout 0",
+  "title": "5_6228802820972216862 \u2014 prev_day_breakout",
+  "archetype": "generated_dsl",
+  "premise": "Break of the prior session high/low.",
+  "edge_hypothesis": "Passages on 'prev_day_breakout' describe a repeatable behaviour; the rule template tests it on XAUUSD.",
+  "regime": "prev_day_breakout",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "prev_day_high"
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "src": "open"
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "prev_day_low"
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "src": "open"
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.5,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "5_6228802820972216862 <5_6228802820972216862.pdf> ch.? p.373",
+    "5_6228802820972216862 <5_6228802820972216862.pdf> ch.? p.341",
+    "5_6228802820972216862 <5_6228802820972216862.pdf> ch.? p.344"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0,
+      1,
+      2
+    ],
+    "entry_short": [
+      0,
+      1,
+      2
+    ]
+  },
+  "derived": true,
+  "source_book": "5_6228802820972216862.pdf",
+  "notes": "auto variant {'n_dc': 10, 'n_fast': 20, 'n_slow': 200, 'rsi_n': 2, 'lo': 10.0, 'hi': 90.0, 'vol_mult': 1.2, 'sl_value': 1.5, 'rr': 2.0}"
+}

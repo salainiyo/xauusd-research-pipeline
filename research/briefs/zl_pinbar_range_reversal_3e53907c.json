@@ -1,0 +1,114 @@
+{
+  "name": "zl_pinbar_range_reversal",
+  "title": "Pin bar at range extreme, with-trend",
+  "archetype": "generated_dsl",
+  "premise": "In a trending range, a pin bar at the range extreme marks a failed breakout; fade it back into the range.",
+  "edge_hypothesis": "In a trending range, a pin bar at the range extreme marks a failed breakout; fade it back into the range.",
+  "regime": "51 trading strategies by zebra learn",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "candle",
+        "pattern": "pin",
+        "dir": 1
+      },
+      {
+        "op": "trend",
+        "dir": 1,
+        "n": 50
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "sub",
+          "a": {
+            "src": "low"
+          },
+          "b": {
+            "op": "ind",
+            "name": "donchian_low",
+            "n": 20
+          }
+        },
+        "b": {
+          "op": "mul",
+          "a": {
+            "op": "ind",
+            "name": "atr",
+            "n": 14
+          },
+          "b": {
+            "const": 0.25
+          }
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "candle",
+        "pattern": "pin",
+        "dir": -1
+      },
+      {
+        "op": "trend",
+        "dir": -1,
+        "n": 50
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "sub",
+          "a": {
+            "op": "ind",
+            "name": "donchian_high",
+            "n": 20
+          },
+          "b": {
+            "src": "high"
+          }
+        },
+        "b": {
+          "op": "mul",
+          "a": {
+            "op": "ind",
+            "name": "atr",
+            "n": 14
+          },
+          "b": {
+            "const": 0.25
+          }
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Pin bar at range extreme, with-trend <51_trading_strategies_by_zebra_learn.txt> p.399-404"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "51_trading_strategies_by_zebra_learn",
+  "notes": "Range extremes proxied by donchian(20); proximity 0.25 ATR."
+}

@@ -1,0 +1,177 @@
+{
+  "name": "ivan_bearish_short_screen",
+  "title": "Bearish momentum short screen",
+  "archetype": "generated_dsl",
+  "premise": "Below a declining MA stack, a sharp down day to a new 5-day low (not three straight down) continues lower.",
+  "edge_hypothesis": "Below a declining MA stack, a sharp down day to a new 5-day low (not three straight down) continues lower.",
+  "regime": "the 5 secrets to highly profitable swing",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "short",
+  "entry_long": {
+    "const": 0
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "op": "ind",
+          "name": "sma",
+          "n": 20
+        },
+        "b": {
+          "op": "ind",
+          "name": "sma",
+          "n": 50
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "ind",
+          "name": "sma",
+          "n": 5
+        },
+        "b": {
+          "op": "ind",
+          "name": "sma",
+          "n": 20
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "sma",
+          "n": 5
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "div",
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "close"
+            },
+            "b": {
+              "src": "open"
+            }
+          },
+          "b": {
+            "src": "open"
+          }
+        },
+        "b": {
+          "const": -0.02
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_low",
+          "n": 5
+        }
+      },
+      {
+        "op": "not",
+        "a": {
+          "op": "and",
+          "args": [
+            {
+              "op": "lt",
+              "a": {
+                "src": "close"
+              },
+              "b": {
+                "op": "lag",
+                "n": 1,
+                "a": {
+                  "src": "close"
+                }
+              }
+            },
+            {
+              "op": "lt",
+              "a": {
+                "op": "lag",
+                "n": 1,
+                "a": {
+                  "src": "close"
+                }
+              },
+              "b": {
+                "op": "lag",
+                "n": 2,
+                "a": {
+                  "src": "close"
+                }
+              }
+            },
+            {
+              "op": "lt",
+              "a": {
+                "op": "lag",
+                "n": 2,
+                "a": {
+                  "src": "close"
+                }
+              },
+              "b": {
+                "op": "lag",
+                "n": 3,
+                "a": {
+                  "src": "close"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "op": "gte",
+        "a": {
+          "op": "ind",
+          "name": "roc",
+          "n": 5
+        },
+        "b": {
+          "const": -0.1
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Bearish momentum short screen <the_5_secrets_to_highly_profitable_swing_trading_by_ivaylo_ivanov.txt> p.24-25"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "the_5_secrets_to_highly_profitable_swing_trading_by_ivaylo_ivanov",
+  "notes": "Cross-instrument market-context plus dropped; one-sided (gate excludes)."
+}

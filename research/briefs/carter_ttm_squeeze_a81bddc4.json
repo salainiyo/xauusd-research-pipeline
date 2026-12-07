@@ -1,0 +1,196 @@
+{
+  "name": "carter_ttm_squeeze",
+  "title": "TTM squeeze fire-off",
+  "archetype": "generated_dsl",
+  "premise": "Bollinger bands contracting inside a volatility channel precede an expansion; the first close beyond the band in the momentum direction fires.",
+  "edge_hypothesis": "Bollinger bands contracting inside a volatility channel precede an expansion; the first close beyond the band in the momentum direction fires.",
+  "regime": "mastering the trade proven techniques fo",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lag",
+        "n": 1,
+        "a": {
+          "op": "lt",
+          "a": {
+            "op": "div",
+            "a": {
+              "op": "sub",
+              "a": {
+                "op": "ind",
+                "name": "bb_upper",
+                "n": 20,
+                "k": 2.0
+              },
+              "b": {
+                "op": "ind",
+                "name": "bb_lower",
+                "n": 20,
+                "k": 2.0
+              }
+            },
+            "b": {
+              "src": "close"
+            }
+          },
+          "b": {
+            "const": 0.02
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "bb_upper",
+          "n": 20,
+          "k": 2.0
+        }
+      },
+      {
+        "op": "or",
+        "args": [
+          {
+            "op": "gt",
+            "a": {
+              "op": "ind",
+              "name": "roc",
+              "n": 12
+            },
+            "b": {
+              "const": 0.0
+            }
+          },
+          {
+            "op": "gt",
+            "a": {
+              "op": "ind",
+              "name": "roc",
+              "n": 12
+            },
+            "b": {
+              "op": "lag",
+              "n": 1,
+              "a": {
+                "op": "ind",
+                "name": "roc",
+                "n": 12
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lag",
+        "n": 1,
+        "a": {
+          "op": "lt",
+          "a": {
+            "op": "div",
+            "a": {
+              "op": "sub",
+              "a": {
+                "op": "ind",
+                "name": "bb_upper",
+                "n": 20,
+                "k": 2.0
+              },
+              "b": {
+                "op": "ind",
+                "name": "bb_lower",
+                "n": 20,
+                "k": 2.0
+              }
+            },
+            "b": {
+              "src": "close"
+            }
+          },
+          "b": {
+            "const": 0.02
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "bb_lower",
+          "n": 20,
+          "k": 2.0
+        }
+      },
+      {
+        "op": "or",
+        "args": [
+          {
+            "op": "lt",
+            "a": {
+              "op": "ind",
+              "name": "roc",
+              "n": 12
+            },
+            "b": {
+              "const": 0.0
+            }
+          },
+          {
+            "op": "lt",
+            "a": {
+              "op": "ind",
+              "name": "roc",
+              "n": 12
+            },
+            "b": {
+              "op": "lag",
+              "n": 1,
+              "a": {
+                "op": "ind",
+                "name": "roc",
+                "n": 12
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "fixed",
+  "sl_value": 1.5,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "TTM squeeze fire-off <mastering_the_trade_proven_techniques_for_profiting_from_intraday.txt> p.247-251"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "mastering_the_trade_proven_techniques_for_profiting_from_intraday",
+  "notes": "Keltner channels not a primitive; squeeze proxied by BB width<2% of close (declared), momentum by roc(12) sign/slope."
+}

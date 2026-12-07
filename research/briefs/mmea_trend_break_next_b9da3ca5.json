@@ -1,0 +1,56 @@
+{
+  "name": "mmea_trend_break_next",
+  "title": "Measured-move trend break, enter next MM",
+  "archetype": "generated_dsl",
+  "premise": "A break of the opposing measured move confirms the trend change; buy the first pullback of the new trend.",
+  "edge_hypothesis": "A break of the opposing measured move confirms the trend change; buy the first pullback of the new trend.",
+  "regime": "trading the measured move a path to trad",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "cross_above",
+    "a": {
+      "src": "close"
+    },
+    "b": {
+      "op": "ind",
+      "name": "donchian_high",
+      "n": 20
+    }
+  },
+  "entry_short": {
+    "op": "cross_below",
+    "a": {
+      "src": "close"
+    },
+    "b": {
+      "op": "ind",
+      "name": "donchian_low",
+      "n": 20
+    }
+  },
+  "filters": null,
+  "sl_mode": "fixed",
+  "sl_value": 1.2,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Measured-move trend break, enter next MM <trading_the_measured_move_a_path_to_trading_success_in_a_world_of.txt> p.98-121"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "trading_the_measured_move_a_path_to_trading_success_in_a_world_of",
+  "notes": "61.8%-failure MM break proxied by N-bar range break (n=20)."
+}

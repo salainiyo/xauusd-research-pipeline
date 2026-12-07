@@ -1,0 +1,134 @@
+{
+  "name": "street_whiplash_gap_reversal",
+  "title": "Whiplash gap reversal",
+  "archetype": "generated_dsl",
+  "premise": "A morning gap against the prior day that closes back in the gap direction (top/bottom half of range) follows through overnight.",
+  "edge_hypothesis": "A morning gap against the prior day that closes back in the gap direction (top/bottom half of range) follows through overnight.",
+  "regime": "street smarts high probability short ter",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "src": "open"
+        },
+        "b": {
+          "op": "prev_day_low"
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "src": "open"
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "div",
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "close"
+            },
+            "b": {
+              "src": "low"
+            }
+          },
+          "b": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        },
+        "b": {
+          "const": 0.5
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "open"
+        },
+        "b": {
+          "op": "prev_day_high"
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "src": "open"
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "div",
+          "a": {
+            "op": "sub",
+            "a": {
+              "src": "close"
+            },
+            "b": {
+              "src": "low"
+            }
+          },
+          "b": {
+            "op": "sub",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          }
+        },
+        "b": {
+          "const": 0.5
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Whiplash gap reversal <street_smarts_high_probability_short_term_trading_strategies_by.txt> p.75"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "street_smarts_high_probability_short_term_trading_strategies_by",
+  "notes": "MOC entry approximated by next-open fill; day-range position kept."
+}

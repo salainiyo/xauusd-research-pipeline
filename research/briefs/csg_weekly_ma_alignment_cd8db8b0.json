@@ -1,0 +1,100 @@
+{
+  "name": "csg_weekly_ma_alignment",
+  "title": "Weekly MA alignment trend filter",
+  "archetype": "generated_dsl",
+  "premise": "Trade only with the larger trend: price above its rising 10-week MA (or below a falling one).",
+  "edge_hypothesis": "Trade only with the larger trend: price above its rising 10-week MA (or below a falling one).",
+  "regime": "the complete strategy guide to day tradi",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "sma",
+          "n": 1610
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "sma",
+          "n": 1610
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "sma",
+            "n": 1610
+          }
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "sma",
+          "n": 1610
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "op": "ind",
+          "name": "sma",
+          "n": 1610
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "sma",
+            "n": 1610
+          }
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 3.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 3.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Weekly MA alignment trend filter <the_complete_strategy_guide_to_day_trading_for_a_living_in_2019.txt> p.54-55"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "the_complete_strategy_guide_to_day_trading_for_a_living_in_2019",
+  "notes": "10 weeks ~1610 H1 bars (70 days). Book applies it as a stock-market filter; reinterpreted as a self-trend filter."
+}

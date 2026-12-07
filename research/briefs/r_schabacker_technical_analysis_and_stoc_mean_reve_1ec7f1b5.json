@@ -1,0 +1,94 @@
+{
+  "name": "R Schabacker Technical Analysis and Stoc mean_reversion 0",
+  "title": "R Schabacker Technical Analysis and Stock Market Profits Har \u2014 mean_reversion",
+  "archetype": "generated_dsl",
+  "premise": "Fade short-term extremes only in the direction of the larger trend.",
+  "edge_hypothesis": "Passages on 'mean_reversion' describe a repeatable behaviour; the rule template tests it on XAUUSD.",
+  "regime": "mean_reversion",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "op": "ind",
+          "name": "rsi",
+          "n": 4
+        },
+        "b": {
+          "const": 20.0
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 250
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "rsi",
+          "n": 4
+        },
+        "b": {
+          "const": 80.0
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 250
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.5,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 1.5,
+  "risk_cash": 50.0,
+  "citations": [
+    "R Schabacker Technical Analysis and Stock Market Profits Harriman <R_Schabacker_Technical_Analysis_and_Stock_Market_Profits_Harriman.pdf> ch.? p.242",
+    "R Schabacker Technical Analysis and Stock Market Profits Harriman <R_Schabacker_Technical_Analysis_and_Stock_Market_Profits_Harriman.pdf> ch.? p.112",
+    "R Schabacker Technical Analysis and Stock Market Profits Harriman <R_Schabacker_Technical_Analysis_and_Stock_Market_Profits_Harriman.pdf> ch.? p.138"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0,
+      1,
+      2
+    ],
+    "entry_short": [
+      0,
+      1,
+      2
+    ]
+  },
+  "derived": true,
+  "source_book": "R_Schabacker_Technical_Analysis_and_Stock_Market_Profits_Harriman.pdf",
+  "notes": "auto variant {'n_dc': 15, 'n_fast': 30, 'n_slow': 250, 'rsi_n': 4, 'lo': 20.0, 'hi': 80.0, 'vol_mult': 1.1, 'sl_value': 1.5, 'rr': 1.5}"
+}

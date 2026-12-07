@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "trading-books": {
+      "type": "local",
+      "command": ["python3", "knowledge/mcp_server.py"],
+      "enabled": true
+    }
+  }
+}

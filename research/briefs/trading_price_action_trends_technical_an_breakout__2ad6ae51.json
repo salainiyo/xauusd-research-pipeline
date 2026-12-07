@@ -1,0 +1,72 @@
+{
+  "name": "Trading Price Action Trends Technical An breakout 0",
+  "title": "Trading Price Action Trends Technical Analysis of Price Char \u2014 breakout",
+  "archetype": "generated_dsl",
+  "premise": "Range/level breakout with volume expansion and failed-breakout avoidance.",
+  "edge_hypothesis": "Passages on 'breakout' describe a repeatable behaviour; the rule template tests it on XAUUSD.",
+  "regime": "breakout",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_high",
+          "n": 25
+        }
+      },
+      {
+        "op": "volume_confirm",
+        "n": 20,
+        "mult": 1.6
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "lt",
+    "a": {
+      "src": "close"
+    },
+    "b": {
+      "op": "ind",
+      "name": "donchian_low",
+      "n": 25
+    }
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.5,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 5.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Trading Price Action Trends Technical Analysis of Price Charts Bar <Trading_Price_Action_Trends_Technical_Analysis_of_Price_Charts_Bar.pdf> ch.? p.286",
+    "Trading Price Action Trends Technical Analysis of Price Charts Bar <Trading_Price_Action_Trends_Technical_Analysis_of_Price_Charts_Bar.pdf> ch.? p.285",
+    "Trading Price Action Trends Technical Analysis of Price Charts Bar <Trading_Price_Action_Trends_Technical_Analysis_of_Price_Charts_Bar.pdf> ch.? p.16"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0,
+      1,
+      2
+    ],
+    "entry_short": [
+      0,
+      1,
+      2
+    ]
+  },
+  "derived": true,
+  "source_book": "Trading_Price_Action_Trends_Technical_Analysis_of_Price_Charts_Bar.pdf",
+  "notes": "auto variant {'n_dc': 25, 'n_fast': 10, 'n_slow': 100, 'rsi_n': 2, 'lo': 10.0, 'hi': 90.0, 'vol_mult': 1.6, 'sl_value': 2.5, 'rr': 5.0}"
+}

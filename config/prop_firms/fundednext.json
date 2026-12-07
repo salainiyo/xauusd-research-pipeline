@@ -1,0 +1,231 @@
+{
+  "firm": "fundednext",
+  "as_of": "2026-12-05",
+  "account_size": 10000,
+  "profitable_day_threshold": 50,
+  "ten_k_programs": [
+    "stellar_lite",
+    "stellar_instant"
+  ],
+  "leverage_table": {
+    "stellar_2step_lite": {
+      "challenge": {
+        "fx": 100,
+        "indices": 25,
+        "commodities": 25,
+        "crypto": 1,
+        "stocks": 2
+      },
+      "funded": {
+        "fx": 100,
+        "indices": 15,
+        "commodities": 15,
+        "crypto": 1,
+        "stocks": 2
+      }
+    },
+    "stellar_1step": {
+      "challenge": {
+        "fx": 30,
+        "indices": 10,
+        "commodities": 15,
+        "crypto": 1,
+        "stocks": 2
+      },
+      "funded": {
+        "fx": 30,
+        "indices": 10,
+        "commodities": 10,
+        "crypto": 1,
+        "stocks": 2
+      }
+    },
+    "stellar_instant": {
+      "fx": 30,
+      "indices": 5,
+      "commodities": 7.5,
+      "crypto": 1,
+      "stocks": 2
+    }
+  },
+  "programs": {
+    "stellar_lite": {
+      "fee": 59.99,
+      "sizes": [
+        5000,
+        10000,
+        25000
+      ],
+      "phases": [
+        {
+          "name": "P1",
+          "target": 800,
+          "daily_dd": 400,
+          "daily_basis": "initial_balance",
+          "max_dd": 800,
+          "max_dd_type": "static",
+          "min_trading_days": 2,
+          "consistency": null
+        },
+        {
+          "name": "P2",
+          "target": 400,
+          "daily_dd": 400,
+          "daily_basis": "initial_balance",
+          "max_dd": 800,
+          "max_dd_type": "static",
+          "min_trading_days": 2,
+          "consistency": null
+        },
+        {
+          "name": "FUNDED",
+          "target": 0,
+          "daily_dd": 400,
+          "daily_basis": "initial_balance",
+          "max_dd": 800,
+          "max_dd_type": "static",
+          "min_trading_days": 0,
+          "consistency": null
+        }
+      ],
+      "news": {
+        "eval": "allowed",
+        "funded": "profit_cap_40pct",
+        "window_min": 5
+      },
+      "ea": {
+        "eval": "addon",
+        "funded": "addon",
+        "addon_paid": true,
+        "max_account_size_for_ea": 49999,
+        "platforms": [
+          "MT4",
+          "MT5"
+        ]
+      },
+      "payout": {
+        "split": 0.8,
+        "first_business_days": 10,
+        "cycle_business_days": 10,
+        "refund_with_reward": 3
+      },
+      "max_risk_per_trade": 0.03,
+      "quick_strike_violation": 0.3,
+      "inactivity_days": 60
+    },
+    "stellar_instant": {
+      "fee": 299.99,
+      "sizes": [
+        2000,
+        5000,
+        10000,
+        20000
+      ],
+      "max_allocation": 20000,
+      "merge_allowed": false,
+      "phases": [
+        {
+          "name": "FUNDED",
+          "target": 0,
+          "daily_dd": null,
+          "max_dd": 600,
+          "max_dd_type": "trail_balance_pct",
+          "trail_pct": 0.06,
+          "trail_verified": "UNVERIFIED",
+          "min_trading_days": 0,
+          "consistency": null
+        }
+      ],
+      "leverage": {
+        "fx": 30,
+        "indices": 5,
+        "commodities": 7.5,
+        "crypto": 1,
+        "stocks": 2
+      },
+      "news": {
+        "eval": "allowed",
+        "funded": "profit_cap_40pct",
+        "window_min": 5
+      },
+      "payout": {
+        "split": 0.8,
+        "cycle": "on_demand_or_biweekly",
+        "refund_with_reward": 0
+      },
+      "max_risk_per_trade": 0.03,
+      "inactivity_days": 60
+    },
+    "stellar_2step": {
+      "available_at_10k": false,
+      "fee_6k": 59.99,
+      "fee_15k": 119.99,
+      "refund_with_reward": 1,
+      "phases": [
+        {
+          "name": "P1",
+          "target_pct": 0.08,
+          "daily_dd_pct": 0.05,
+          "max_dd_pct": 0.1,
+          "max_dd_type": "static",
+          "min_trading_days": 5,
+          "consistency": null
+        },
+        {
+          "name": "P2",
+          "target_pct": 0.05,
+          "daily_dd_pct": 0.05,
+          "max_dd_pct": 0.1,
+          "max_dd_type": "static",
+          "min_trading_days": 5,
+          "consistency": null
+        },
+        {
+          "name": "FUNDED",
+          "target_pct": 0,
+          "daily_dd_pct": 0.05,
+          "max_dd_pct": 0.1,
+          "max_dd_type": "static",
+          "min_trading_days": 0,
+          "consistency": null
+        }
+      ],
+      "news": {
+        "eval": "allowed",
+        "funded": "profit_cap_40pct",
+        "window_min": 5
+      }
+    },
+    "stellar_1step": {
+      "available_at_10k": false,
+      "fee_6k": 65.99,
+      "fee_15k": 129.99,
+      "refund_with_reward": 3,
+      "phases": [
+        {
+          "name": "P1",
+          "target_pct": 0.1,
+          "daily_dd_pct": 0.03,
+          "max_dd_pct": 0.06,
+          "max_dd_type": "static",
+          "min_trading_days": 2,
+          "consistency": null
+        }
+      ],
+      "news": {
+        "eval": "allowed",
+        "funded": "profit_cap_40pct",
+        "window_min": 5
+      }
+    }
+  },
+  "_source_file": "prop-firms/fundednext.md",
+  "_source_sha256": "04d518fba803113ed7bb89c85fb389476a3d3704710853b19ec8eb8edd5b56c3",
+  "_verification_tags_present": [
+    "CONFLICTING",
+    "RESOLVED",
+    "UNVERIFIED",
+    "VERSIONED"
+  ],
+  "_programs_key": "ten_k_programs"
+}

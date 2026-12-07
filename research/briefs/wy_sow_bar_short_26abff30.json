@@ -1,0 +1,102 @@
+{
+  "name": "wy_sow_bar_short",
+  "title": "Wyckoff sign-of-weakness bar",
+  "archetype": "generated_dsl",
+  "premise": "A wide-range, high-volume bearish bar closing at its lows and below prior support signals aggressive institutional selling.",
+  "edge_hypothesis": "A wide-range, high-volume bearish bar closing at its lows and below prior support signals aggressive institutional selling.",
+  "regime": "the wyckoff methodology in depth how to ",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "short",
+  "entry_long": {
+    "const": 0
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "op": "sub",
+          "a": {
+            "src": "high"
+          },
+          "b": {
+            "src": "low"
+          }
+        },
+        "b": {
+          "op": "mul",
+          "a": {
+            "op": "ind",
+            "name": "atr",
+            "n": 14
+          },
+          "b": {
+            "const": 1.5
+          }
+        }
+      },
+      {
+        "op": "volume_confirm",
+        "n": 20,
+        "mult": 1.5
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "div",
+          "a": {
+            "op": "add",
+            "a": {
+              "src": "high"
+            },
+            "b": {
+              "src": "low"
+            }
+          },
+          "b": {
+            "const": 2.0
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_low",
+          "n": 20
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Wyckoff sign-of-weakness bar <the_wyckoff_methodology_in_depth_how_to_trade_financial_markets.txt> p.164-220"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "the_wyckoff_methodology_in_depth_how_to_trade_financial_markets",
+  "notes": "Mirror of the SOS bar; same quantifications."
+}

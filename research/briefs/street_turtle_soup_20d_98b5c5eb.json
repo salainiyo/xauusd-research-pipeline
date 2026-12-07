@@ -1,0 +1,88 @@
+{
+  "name": "street_turtle_soup_20d",
+  "title": "Turtle Soup: failed 20-day breakout fade",
+  "archetype": "generated_dsl",
+  "premise": "A new 20-day extreme that closes back inside the range traps breakout traders; fade the failed break.",
+  "edge_hypothesis": "A new 20-day extreme that closes back inside the range traps breakout traders; fade the failed break.",
+  "regime": "street smarts high probability short ter",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "src": "low"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_low",
+          "n": 460
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_low",
+          "n": 460
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "src": "high"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_high",
+          "n": 460
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_high",
+          "n": 460
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 0.5,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 2.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "Turtle Soup: failed 20-day breakout fade <street_smarts_high_probability_short_term_trading_strategies_by.txt> p.16-17"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "street_smarts_high_probability_short_term_trading_strategies_by",
+  "notes": "donchian n=460 ~20 trading days on H1 (~1840 on M15). 'prior extreme >=4 sessions old' qualifier not expressible; dropped."
+}

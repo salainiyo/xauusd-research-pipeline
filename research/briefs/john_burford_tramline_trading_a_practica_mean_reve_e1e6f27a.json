@@ -1,0 +1,91 @@
+{
+  "name": "John Burford Tramline Trading A practica mean_reversion 0",
+  "title": "John Burford Tramline Trading A practical guide to swing tra \u2014 mean_reversion",
+  "archetype": "generated_dsl",
+  "premise": "Fade short-term extremes only in the direction of the larger trend.",
+  "edge_hypothesis": "Passages on 'mean_reversion' describe a repeatable behaviour; the rule template tests it on XAUUSD.",
+  "regime": "mean_reversion",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "op": "ind",
+          "name": "rsi",
+          "n": 2
+        },
+        "b": {
+          "const": 5.0
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 200
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "op": "ind",
+          "name": "rsi",
+          "n": 2
+        },
+        "b": {
+          "const": 95.0
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "ema",
+          "n": 200
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 2.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 1.5,
+  "risk_cash": 50.0,
+  "citations": [
+    "John Burford Tramline Trading A practical guide to swing trading <John_Burford_Tramline_Trading_A_practical_guide_to_swing_trading.pdf> ch.Part 2: How To Trade The Tramline Method p.118",
+    "John Burford Tramline Trading A practical guide to swing trading <John_Burford_Tramline_Trading_A_practical_guide_to_swing_trading.pdf> ch.Part 1: The Tramline Trading Method p.49"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0,
+      1
+    ],
+    "entry_short": [
+      0,
+      1
+    ]
+  },
+  "derived": true,
+  "source_book": "John_Burford_Tramline_Trading_A_practical_guide_to_swing_trading.pdf",
+  "notes": "auto variant {'n_dc': 55, 'n_fast': 21, 'n_slow': 200, 'rsi_n': 2, 'lo': 5.0, 'hi': 95.0, 'vol_mult': 1.8, 'sl_value': 2.0, 'rr': 1.5}"
+}

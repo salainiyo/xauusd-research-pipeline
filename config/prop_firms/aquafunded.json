@@ -1,0 +1,342 @@
+{
+  "firm": "aquafunded",
+  "as_of": "2026-12-05",
+  "account_size": 10000,
+  "profitable_day_threshold": 50,
+  "programs": {
+    "2step_standard": {
+      "fee": 71.2,
+      "fee_verified": "PARTIAL",
+      "phases": [
+        {
+          "name": "P1",
+          "target": 800,
+          "daily_dd": 500,
+          "daily_dd_mode": "pct_of_reset_reference",
+          "daily_pct": 0.05,
+          "daily_basis": "max_balance_equity_0000_UTC",
+          "max_dd": 800,
+          "max_dd_type": "static",
+          "min_profitable_days": 3,
+          "consistency": null
+        },
+        {
+          "name": "P2",
+          "target": 500,
+          "daily_dd": 500,
+          "daily_dd_mode": "pct_of_reset_reference",
+          "daily_pct": 0.05,
+          "daily_basis": "max_balance_equity_0000_UTC",
+          "max_dd": 800,
+          "max_dd_type": "static",
+          "min_profitable_days": 3,
+          "consistency": null
+        },
+        {
+          "name": "FUNDED",
+          "target": 0,
+          "daily_dd": 500,
+          "daily_dd_mode": "pct_of_reset_reference",
+          "daily_pct": 0.05,
+          "daily_basis": "max_balance_equity_0000_UTC",
+          "max_dd": 800,
+          "max_dd_type": "static",
+          "min_profitable_days": 3,
+          "consistency": null
+        }
+      ],
+      "leverage": {
+        "eval": {
+          "fx": 100,
+          "indices": 20,
+          "commodities": 20,
+          "crypto": 2
+        },
+        "funded": {
+          "fx": 50,
+          "indices": 10,
+          "commodities": 10,
+          "crypto": 2
+        }
+      },
+      "news": {
+        "eval": "allowed",
+        "funded": "profit_cap_0.5pct_per_cycle",
+        "window_min": 5,
+        "cap_usd": 50
+      },
+      "ea": {
+        "eval": "allowed_own_strategy",
+        "funded": "allowed_own_strategy",
+        "addon": false
+      },
+      "payout": {
+        "split": 0.9,
+        "first_day": 14,
+        "cycle_days": 14,
+        "min": 100,
+        "processing_fee": 0.03,
+        "refund_with_payout": 4
+      },
+      "max_loss_per_trade": null,
+      "max_margin_pct": 0.8,
+      "inactivity_days": 30
+    },
+    "2step_pro": {
+      "fee": 39.2,
+      "fee_verified": "PARTIAL",
+      "phases": [
+        {
+          "name": "P1",
+          "target": 1000,
+          "daily_dd": 500,
+          "daily_dd_mode": "pct_of_reset_reference",
+          "daily_pct": 0.05,
+          "max_dd": 1000,
+          "max_dd_type": "trail_fixed_amount",
+          "trail_amount": 1000,
+          "min_profitable_days": 0,
+          "consistency": null
+        },
+        {
+          "name": "P2",
+          "target": 500,
+          "daily_dd": 500,
+          "daily_dd_mode": "pct_of_reset_reference",
+          "daily_pct": 0.05,
+          "max_dd": 1000,
+          "max_dd_type": "trail_fixed_amount",
+          "trail_amount": 1000,
+          "min_profitable_days": 0,
+          "consistency": null
+        },
+        {
+          "name": "FUNDED",
+          "target": 0,
+          "daily_dd": 500,
+          "daily_dd_mode": "pct_of_reset_reference",
+          "daily_pct": 0.05,
+          "max_dd": 1000,
+          "max_dd_type": "trail_fixed_amount",
+          "trail_amount": 1000,
+          "min_profitable_days": 3,
+          "consistency": 0.5
+        }
+      ],
+      "leverage": {
+        "eval": {
+          "fx": 100,
+          "indices": 20,
+          "commodities": 20,
+          "crypto": 2
+        },
+        "funded": {
+          "fx": 50,
+          "indices": 10,
+          "commodities": 10,
+          "crypto": 2
+        }
+      },
+      "news": {
+        "eval": "allowed",
+        "funded": "profit_cap_0.5pct_per_cycle",
+        "window_min": 5,
+        "cap_usd": 50
+      },
+      "payout": {
+        "split": 0.9,
+        "first_day": 14,
+        "cycle_days": 14,
+        "min": 100,
+        "processing_fee": 0.03
+      },
+      "max_margin_pct": 0.8,
+      "inactivity_days": 30
+    },
+    "1step_standard": {
+      "fee": 90.4,
+      "fee_verified": "PARTIAL",
+      "phases": [
+        {
+          "name": "P1",
+          "target": 900,
+          "daily_dd": 300,
+          "daily_dd_mode": "pct_of_reset_reference",
+          "daily_pct": 0.03,
+          "max_dd": 600,
+          "max_dd_type": "trail_fixed_amount",
+          "trail_amount": 600,
+          "min_profitable_days": 3,
+          "consistency": null
+        }
+      ],
+      "leverage": {
+        "eval": {
+          "fx": 100,
+          "indices": 20,
+          "commodities": 20,
+          "crypto": 2
+        },
+        "funded": {
+          "fx": 50,
+          "indices": 10,
+          "commodities": 10,
+          "crypto": 2
+        }
+      },
+      "news": {
+        "eval": "allowed",
+        "funded": "profit_cap_0.5pct_per_cycle",
+        "window_min": 5,
+        "cap_usd": 50
+      },
+      "payout": {
+        "split": 0.9,
+        "first_day": 14,
+        "cycle_days": 14,
+        "min": 100,
+        "processing_fee": 0.03
+      },
+      "max_margin_pct": 0.8,
+      "inactivity_days": 30
+    },
+    "1step_pro": {
+      "fee": 100.0,
+      "fee_verified": "PARTIAL",
+      "legacy_model": true,
+      "phases": [
+        {
+          "name": "P1",
+          "target": 600,
+          "daily_dd": 300,
+          "daily_dd_mode": "pct_of_initial",
+          "daily_pct": 0.03,
+          "max_dd": 600,
+          "max_dd_type": "trail_fixed_amount_capped_at_initial",
+          "trail_amount": 600,
+          "min_profitable_days": 5,
+          "consistency": 0.25
+        }
+      ],
+      "leverage": {
+        "eval": {
+          "fx": 100,
+          "indices": 20,
+          "commodities": 20,
+          "crypto": 2
+        },
+        "funded": {
+          "fx": 50,
+          "indices": 10,
+          "commodities": 10,
+          "crypto": 2
+        }
+      },
+      "news": {
+        "eval": "allowed",
+        "funded": "profit_cap_0.5pct_per_cycle",
+        "window_min": 5,
+        "cap_usd": 50
+      },
+      "payout": {
+        "split": 0.9,
+        "first_day": 14,
+        "cycle_days": 14,
+        "min": 100,
+        "processing_fee": 0.03
+      },
+      "max_margin_pct": 0.8,
+      "inactivity_days": 30
+    },
+    "instant_standard": {
+      "fee": 78.67,
+      "fee_verified": "PARTIAL",
+      "phases": [
+        {
+          "name": "FUNDED",
+          "target": 0,
+          "daily_dd": 300,
+          "daily_dd_mode": "pct_of_reset_reference",
+          "daily_pct": 0.03,
+          "max_dd": 500,
+          "max_dd_type": "trail_fixed_amount_eod",
+          "trail_amount": 500,
+          "min_profitable_days": 5,
+          "consistency": 0.15,
+          "max_loss_per_trade": 0.01
+        }
+      ],
+      "leverage": {
+        "fx": 50,
+        "indices": 10,
+        "commodities": 10,
+        "crypto": 2
+      },
+      "news": {
+        "eval": "allowed",
+        "funded": "profit_cap_0.5pct_per_cycle",
+        "window_min": 5,
+        "cap_usd": 50
+      },
+      "payout": {
+        "split": 0.9,
+        "first_day": 14,
+        "cycle_days": 14,
+        "min": 100,
+        "processing_fee": 0.03
+      },
+      "max_margin_pct": 0.8,
+      "inactivity_days": 30
+    },
+    "instant_pro": {
+      "fee": 86.66,
+      "fee_verified": "PARTIAL",
+      "phases": [
+        {
+          "name": "FUNDED",
+          "target": 0,
+          "daily_dd": 300,
+          "daily_dd_mode": "pct_of_reset_reference",
+          "daily_pct": 0.03,
+          "max_dd": 600,
+          "max_dd_type": "trail_fixed_amount_intraday_equity",
+          "trail_amount": 600,
+          "min_profitable_days": 5,
+          "consistency": 0.2,
+          "max_loss_per_trade": 0.02
+        }
+      ],
+      "leverage": {
+        "fx": 50,
+        "indices": 10,
+        "commodities": 10,
+        "crypto": 2
+      },
+      "news": {
+        "eval": "allowed",
+        "funded": "profit_cap_0.5pct_per_cycle",
+        "window_min": 5,
+        "cap_usd": 50
+      },
+      "payout": {
+        "split": 0.9,
+        "first_day": 14,
+        "cycle_days": 14,
+        "min": 100,
+        "processing_fee": 0.03
+      },
+      "max_margin_pct": 0.8,
+      "inactivity_days": 30
+    }
+  },
+  "_source_file": "prop-firms/aquafunded.md",
+  "_source_sha256": "5d0caa52f0c2a35f2690c0e0177d615ba6e9b8e42d4d403ef45987220228f92e",
+  "_verification_tags_present": [
+    "ESTIMATE",
+    "NOT PUBLISHED",
+    "PARTIAL",
+    "RESOLVED",
+    "UNVERIFIED"
+  ],
+  "_programs_key": "programs"
+}

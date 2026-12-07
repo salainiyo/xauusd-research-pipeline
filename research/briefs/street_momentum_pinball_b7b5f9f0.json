@@ -1,0 +1,96 @@
+{
+  "name": "street_momentum_pinball",
+  "title": "Momentum Pinball (RSI-2 + range break)",
+  "archetype": "generated_dsl",
+  "premise": "Short-term RSI exhaustion on day one plus a first-range breakout on day two captures a one-to-two day swing.",
+  "edge_hypothesis": "Short-term RSI exhaustion on day one plus a first-range breakout on day two captures a one-to-two day swing.",
+  "regime": "street smarts high probability short ter",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "rsi",
+            "n": 2
+          }
+        },
+        "b": {
+          "const": 30.0
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_high",
+          "n": 1
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gt",
+        "a": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "op": "ind",
+            "name": "rsi",
+            "n": 2
+          }
+        },
+        "b": {
+          "const": 70.0
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "ind",
+          "name": "donchian_low",
+          "n": 1
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 1.5,
+  "risk_cash": 50.0,
+  "citations": [
+    "Momentum Pinball (RSI-2 + range break) <street_smarts_high_probability_short_term_trading_strategies_by.txt> p.40-41"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "street_smarts_high_probability_short_term_trading_strategies_by",
+  "notes": "LBR/RSI(3 of ROC1) proxied by rsi(2) on close; 'first hour range' proxied by donchian_high(1) (prior bar high)."
+}

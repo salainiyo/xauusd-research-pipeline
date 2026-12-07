@@ -1,0 +1,268 @@
+{
+  "name": "street_80_20_reversal",
+  "title": "80-20's: opposite-extreme day reversal",
+  "archetype": "generated_dsl",
+  "premise": "Yesterday opened near one extreme and closed near the other; today's penetration of yesterday's extreme that closes back inside reverses.",
+  "edge_hypothesis": "Yesterday opened near one extreme and closed near the other; today's penetration of yesterday's extreme that closes back inside reverses.",
+  "regime": "street smarts high probability short ter",
+  "timeframes": [
+    "h1",
+    "m15"
+  ],
+  "direction": "both",
+  "entry_long": {
+    "op": "and",
+    "args": [
+      {
+        "op": "gte",
+        "a": {
+          "op": "div",
+          "a": {
+            "op": "sub",
+            "a": {
+              "op": "lag",
+              "n": 1,
+              "a": {
+                "src": "open"
+              }
+            },
+            "b": {
+              "op": "lag",
+              "n": 1,
+              "a": {
+                "src": "low"
+              }
+            }
+          },
+          "b": {
+            "op": "sub",
+            "a": {
+              "op": "lag",
+              "n": 1,
+              "a": {
+                "src": "high"
+              }
+            },
+            "b": {
+              "op": "lag",
+              "n": 1,
+              "a": {
+                "src": "low"
+              }
+            }
+          }
+        },
+        "b": {
+          "const": 0.8
+        }
+      },
+      {
+        "op": "lte",
+        "a": {
+          "op": "div",
+          "a": {
+            "op": "sub",
+            "a": {
+              "op": "lag",
+              "n": 1,
+              "a": {
+                "src": "close"
+              }
+            },
+            "b": {
+              "op": "lag",
+              "n": 1,
+              "a": {
+                "src": "low"
+              }
+            }
+          },
+          "b": {
+            "op": "sub",
+            "a": {
+              "op": "lag",
+              "n": 1,
+              "a": {
+                "src": "high"
+              }
+            },
+            "b": {
+              "op": "lag",
+              "n": 1,
+              "a": {
+                "src": "low"
+              }
+            }
+          }
+        },
+        "b": {
+          "const": 0.2
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "low"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "low"
+          }
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "low"
+          }
+        }
+      }
+    ]
+  },
+  "entry_short": {
+    "op": "and",
+    "args": [
+      {
+        "op": "lte",
+        "a": {
+          "op": "div",
+          "a": {
+            "op": "sub",
+            "a": {
+              "op": "lag",
+              "n": 1,
+              "a": {
+                "src": "open"
+              }
+            },
+            "b": {
+              "op": "lag",
+              "n": 1,
+              "a": {
+                "src": "low"
+              }
+            }
+          },
+          "b": {
+            "op": "sub",
+            "a": {
+              "op": "lag",
+              "n": 1,
+              "a": {
+                "src": "high"
+              }
+            },
+            "b": {
+              "op": "lag",
+              "n": 1,
+              "a": {
+                "src": "low"
+              }
+            }
+          }
+        },
+        "b": {
+          "const": 0.2
+        }
+      },
+      {
+        "op": "gte",
+        "a": {
+          "op": "div",
+          "a": {
+            "op": "sub",
+            "a": {
+              "op": "lag",
+              "n": 1,
+              "a": {
+                "src": "close"
+              }
+            },
+            "b": {
+              "op": "lag",
+              "n": 1,
+              "a": {
+                "src": "low"
+              }
+            }
+          },
+          "b": {
+            "op": "sub",
+            "a": {
+              "op": "lag",
+              "n": 1,
+              "a": {
+                "src": "high"
+              }
+            },
+            "b": {
+              "op": "lag",
+              "n": 1,
+              "a": {
+                "src": "low"
+              }
+            }
+          }
+        },
+        "b": {
+          "const": 0.8
+        }
+      },
+      {
+        "op": "gt",
+        "a": {
+          "src": "high"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "high"
+          }
+        }
+      },
+      {
+        "op": "lt",
+        "a": {
+          "src": "close"
+        },
+        "b": {
+          "op": "lag",
+          "n": 1,
+          "a": {
+            "src": "high"
+          }
+        }
+      }
+    ]
+  },
+  "filters": null,
+  "sl_mode": "atr",
+  "sl_value": 1.0,
+  "trail_mult": 0.0,
+  "partial_r": 0.0,
+  "rr": 1.0,
+  "risk_cash": 50.0,
+  "citations": [
+    "80-20's: opposite-extreme day reversal <street_smarts_high_probability_short_term_trading_strategies_by.txt> p.35-36"
+  ],
+  "rule_citations": {
+    "entry_long": [
+      0
+    ],
+    "entry_short": [
+      0
+    ]
+  },
+  "derived": true,
+  "source_book": "street_smarts_high_probability_short_term_trading_strategies_by",
+  "notes": "Book is a day-trade scalp; daily-bar notions encoded on the bar series. Penetration depth (5-15 ticks) discretionary."
+}

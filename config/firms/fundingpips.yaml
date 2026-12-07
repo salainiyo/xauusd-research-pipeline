@@ -1,0 +1,37 @@
+# FundingPips Challenges 2-Steps 5K. Default payout policy: bi-weekly 80%.
+firm: FundingPips
+program: Challenges 2-Steps 5K
+initial_balance: 5000
+fee_usd: 36
+fee_verified: true
+p1_target_pct: 0.08
+p2_target_pct: 0.05
+daily_dd_pct: 0.05
+daily_dd_verified: true
+max_dd_pct: 0.10
+max_dd_static: true
+max_dd_verified: true
+daily_ref: max_balance_equity_eod
+daily_ref_verified: true
+daily_denominator: min_initial_daily_ref   # conservative default, UNVERIFIED
+daily_denominator_verified: false
+min_trading_days: 3
+min_days_verified: true
+time_limit_days: 0
+leverage_eval: 100
+leverage_funded: 50
+leverage_funded_verified: false            # UNVERIFIED per section 14
+profit_split: 0.80
+payout_days: 14
+payout_days_verified: true
+refund_fee_at_first_payout: true
+refund_timing_verified: false
+reset_offset_hours: 0
+reset_offset_verified: false
+contract_oz_per_lot: 100.0
+lot_step: 0.01
+min_lot: 0.01
+news_allowed: true
+weekend_hold_allowed: true
+copy_trading_allowed: true
+reset_fee_offer_enabled: false
